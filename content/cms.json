@@ -1,0 +1,38 @@
+{
+  "badge": "root",
+  "actions": {
+    "add": "+ Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Confirm delete",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "editProfile": "Edit profile",
+    "back": "← Back"
+  },
+  "editor": {
+    "create": "New {item}",
+    "update": "Edit {item}",
+    "keepImage": "Drag to reposition, zoom to fit. Leave untouched to keep the current image.",
+    "imageHint": "JPEG, PNG, WebP, AVIF or GIF · up to 4 MB",
+    "error": "Couldn't save. {message}"
+  },
+  "empty": {
+    "skills": "No skill categories yet.",
+    "experience": "No experience entries yet.",
+    "socials": "No links yet."
+  },
+  "cropper": {
+    "frameLabel": "Crop area — drag to move, +/− to zoom, arrow keys to nudge, C to centre",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "centre": "Centre",
+    "choose": "Choose image",
+    "replace": "Replace",
+    "remove": "Remove",
+    "drop": "Drop an image here or choose one",
+    "ratio": "{ratio} crop"
+  }
+}

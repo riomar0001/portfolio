@@ -1,0 +1,232 @@
+{
+  "initial": {
+    "desktop": [
+      "projects",
+      "about",
+      "note"
+    ],
+    "mobile": [
+      "note"
+    ]
+  },
+  "windows": [
+    {
+      "id": "about",
+      "title": "About",
+      "file": "about.txt",
+      "width": 560,
+      "variant": "glass",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(120px, 9vw)",
+          "64px"
+        ],
+        "mobile": [
+          "12px",
+          "12px"
+        ]
+      }
+    },
+    {
+      "id": "projects",
+      "title": "Featured projects",
+      "file": "~/projects",
+      "width": 720,
+      "variant": "glass",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(150px, 36vw)",
+          "120px"
+        ],
+        "mobile": [
+          "12px",
+          "22px"
+        ]
+      }
+    },
+    {
+      "id": "skills",
+      "title": "Tools & technologies",
+      "file": "skills.app",
+      "width": 640,
+      "variant": "glass",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(140px, 20vw)",
+          "100px"
+        ],
+        "mobile": [
+          "12px",
+          "32px"
+        ]
+      }
+    },
+    {
+      "id": "experience",
+      "title": "Where I've worked",
+      "file": "experience.log",
+      "width": 640,
+      "variant": "glass",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(160px, 28vw)",
+          "80px"
+        ],
+        "mobile": [
+          "12px",
+          "42px"
+        ]
+      }
+    },
+    {
+      "id": "awards",
+      "title": "Awards & recognition",
+      "file": "awards/",
+      "width": 640,
+      "variant": "glass",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(150px, 24vw)",
+          "110px"
+        ],
+        "mobile": [
+          "12px",
+          "52px"
+        ]
+      }
+    },
+    {
+      "id": "certs",
+      "title": "Certifications",
+      "file": "certs/",
+      "width": 620,
+      "variant": "glass",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(170px, 40vw)",
+          "140px"
+        ],
+        "mobile": [
+          "12px",
+          "62px"
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "title": "Let's work together.",
+      "file": "mail.app",
+      "width": 520,
+      "variant": "glass",
+      "resizable": false,
+      "position": {
+        "desktop": [
+          "max(180px, 44vw)",
+          "160px"
+        ],
+        "mobile": [
+          "12px",
+          "72px"
+        ]
+      }
+    },
+    {
+      "id": "terminal",
+      "title": "Terminal",
+      "file": "zsh — mario@riomar",
+      "width": 620,
+      "variant": "dark",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(130px, 16vw)",
+          "180px"
+        ],
+        "mobile": [
+          "12px",
+          "82px"
+        ]
+      }
+    },
+    {
+      "id": "chat",
+      "title": "Mau AI",
+      "file": "assistant.app",
+      "width": 460,
+      "variant": "glass",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(170px, 52vw)",
+          "70px"
+        ],
+        "mobile": [
+          "12px",
+          "92px"
+        ]
+      }
+    },
+    {
+      "id": "monitor",
+      "title": "System Monitor",
+      "file": "/var/log",
+      "width": 860,
+      "variant": "glass",
+      "resizable": true,
+      "position": {
+        "desktop": [
+          "max(120px, 12vw)",
+          "50px"
+        ],
+        "mobile": [
+          "12px",
+          "12px"
+        ]
+      },
+      "rootOnly": true
+    },
+    {
+      "id": "chatlog",
+      "title": "Chat transcript",
+      "file": "session.log",
+      "width": 520,
+      "variant": "glass",
+      "resizable": true,
+      "rootOnly": true,
+      "position": {
+        "desktop": [
+          "max(220px, 50vw)",
+          "90px"
+        ],
+        "mobile": [
+          "12px",
+          "24px"
+        ]
+      }
+    },
+    {
+      "id": "note",
+      "title": "Welcome",
+      "file": "readme.md",
+      "width": 300,
+      "variant": "note",
+      "resizable": false,
+      "position": {
+        "desktop": [
+          "calc(100vw - 330px)",
+          "calc(100vh - 400px)"
+        ],
+        "mobile": [
+          "12px",
+          "calc(100vh - 360px)"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "profile": {
+    "name": "Mario Jr Inguito",
+    "firstName": "Mario",
+    "wordmark": [
+      "Mario",
+      "Inguito"
+    ],
+    "role": "Software Engineer",
+    "location": "Davao City, Philippines",
+    "city": "Davao City",
+    "timeZone": "Asia/Manila",
+    "timeZoneLabel": "GMT+8",
+    "photo": "images/profile/mario.webp",
+    "tagline": "Full-stack developer crafting elegant digital experiences. Building modern web applications with clean code and thoughtful design.",
+    "availability": "Available for opportunities",
+    "summary": "I'm a Software Engineer focused on building secure, scalable web and mobile applications, with hands-on interest in cybersecurity and secure system design.",
+    "bio": [
+      "I'm a Software Engineer focused on building secure, scalable web and mobile applications, with hands-on interest in cybersecurity and secure system design. I also mentor fellow students in the College of Computing Education at the University of Mindanao.",
+      "With experience leading mobile app development and delivering freelance projects for various clients, I specialize in React ecosystems, modern APIs, cloud deployment, and secure application development. I also have a strong interest in cybersecurity and have competed in national cybersecurity competitions.",
+      "I enjoy sharing knowledge through speaking engagements and workshops, including advanced JavaScript mentorship for university interns."
+    ],
+    "facts": [
+      {
+        "label": "Location",
+        "value": "Davao City, Philippines"
+      },
+      {
+        "label": "Response Time",
+        "value": "Within 24 hours"
+      },
+      {
+        "label": "Availability",
+        "value": "Open for Projects"
+      }
+    ],
+    "email": "mariojringuito@riomar.dev",
+    "ctaLabel": "Get in touch on LinkedIn ↗",
+    "ctaHref": "https://linkedin.com/in/marioinguito",
+    "aiNotes": [
+      "Mario can help solve almost any technology problem and delivers business solutions end to end — from workflow and process automation to AI-powered products.",
+      "Services: custom web and mobile applications, business process automation, AI and LLM integrations (assistants, chatbots, document processing, AI agents), data pipelines, dashboards and reporting, third-party API integrations, and cloud deployment.",
+      "Security advisory: application and network security reviews, vulnerability assessments, penetration testing, secure architecture guidance, and hardening existing systems (OWASP Top 10, authentication, API security).",
+      "Tech advisory and consulting: choosing the right stack and architecture, planning and scoping projects, code and architecture reviews, and guidance on adopting automation and AI in a business.",
+      "Mentorship: one-on-one and group mentoring for students, junior developers and teams — web and mobile development, JavaScript/TypeScript, secure coding, cybersecurity, and career guidance. He already mentors students at the University of Mindanao and runs workshops.",
+      "Languages and tools: Mario is not limited to the technologies listed in his skills. He can work in any programming language, framework or platform a project needs, and picks up new technologies quickly.",
+      "For a specific problem or project, the best next step is to describe it to Mario by email so he can propose a tailored solution."
+    ]
+  },
+  "socialLinks": [
+    {
+      "label": "GitHub →",
+      "handle": "github.com/riomar0001",
+      "href": "https://github.com/riomar0001"
+    },
+    {
+      "label": "LinkedIn →",
+      "handle": "linkedin.com/in/marioinguito",
+      "href": "https://linkedin.com/in/marioinguito"
+    },
+    {
+      "label": "Email →",
+      "handle": "mariojringuito@riomar.dev",
+      "href": "mailto:mariojringuito@riomar.dev"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "web-ids-middleware",
+      "title": "Web Intrusion Detection System Middleware",
+      "image": "images/projects/web-ids-middleware.webp",
+      "github": "https://github.com/riomar0001/web-ids-middleware",
+      "demo": null,
+      "description": "A machine learning-powered middleware for web applications, designed to provide advanced Intrusion Detection System (IDS) functionality. This project integrates seamlessly with Python web frameworks to analyze HTTP traffic using trained ML models, enabling the detection of complex threats and attack patterns beyond traditional rule-based approaches.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Machine Learning",
+        "Intrusion Detection System",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "slug": "bayaw-jobs",
+      "title": "Bayaw Jobs – TypeScript Job Portal Web Application",
+      "image": "images/projects/bayaw-jobs.webp",
+      "github": "https://github.com/riomar0001/bayaw-jobs",
+      "demo": null,
+      "description": "Bayaw Jobs is a secure, TypeScript-driven job portal that prioritizes performance and robust defense-in-depth. The platform utilizes a modular, scalable RESTful architecture, integrating advanced security features such as two-factor authentication (2FA), multi-layer input validation, rate limiting, and comprehensive system logging.",
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Express.js",
+        "Prisma ORM",
+        "PostgreSQL",
+        "Redis"
+      ]
+    },
+    {
+      "slug": "umattend-app",
+      "title": "UMAttend",
+      "image": "images/projects/umattend-app.webp",
+      "github": "https://github.com/riomar0001/umattend-app",
+      "demo": "https://umattend.site/",
+      "description": "Developed as a reliable solution for efficient attendance management, umattend-app is a scalable, multi-platform application designed to streamline tracking for academic institutions, organizations, or events. Built with a focus on usability and data integrity.",
+      "tags": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Docker"
+      ]
+    }
+  ],
+  "skillCategories": [
+    {
+      "name": "Languages",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Java",
+        "PHP",
+        "SQL",
+        "C#"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "items": [
+        "React.js",
+        "Next.js",
+        "React Native",
+        "Laravel",
+        "Nest.js",
+        "Expo",
+        "Tailwind CSS",
+        "Svelte"
+      ]
+    },
+    {
+      "name": "Backend",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "FastAPI",
+        "Prisma ORM",
+        "Laravel",
+        "Redis",
+        "ASP.NET",
+        "RabbitMQ"
+      ]
+    },
+    {
+      "name": "DevOps / Cloud",
+      "items": [
+        "Docker",
+        "NGINX",
+        "Git",
+        "Linux",
+        "Microsoft Azure",
+        "Google Cloud Platform (GCP)",
+        "VMware",
+        "VirtualBox"
+      ]
+    },
+    {
+      "name": "Data & Analytics",
+      "items": [
+        "SQL",
+        "MySQL",
+        "PostgreSQL",
+        "Microsoft Excel",
+        "Google Sheets",
+        "Power BI",
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Jupyter Notebook",
+        "Apache Spark",
+        "ETL"
+      ]
+    },
+    {
+      "name": "Cybersecurity",
+      "items": [
+        "Vulnerability Assessment",
+        "Web Application Security Testing",
+        "Network Security",
+        "Penetration Testing",
+        "Security Hardening",
+        "Authentication Security",
+        "OWASP Top 10",
+        "Reconnaissance",
+        "Vulnerability Scanning",
+        "Threat Analysis",
+        "API Security Testing"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "role": "Volunteer Engineer",
+      "org": "DurianPy · Davao City, Philippines",
+      "period": "Sep 2025 – Oct 2026",
+      "points": [
+        "Developed responsive frontend components for the PyCon Davao 2025 website, supporting a clean and accessible experience across desktop and mobile devices.",
+        "Collaborated with the development team to implement event-focused UI components and improve overall frontend usability."
+      ]
+    },
+    {
+      "role": "Startup Developer",
+      "org": "MooManage · Davao City, Philippines",
+      "period": "May 2024 – June 2025",
+      "points": [
+        "Led the full development cycle of an Android mobile app using React Native with Expo, emphasizing rapid iteration, modular architecture, and native-like performance.",
+        "Built scalable codebases with expo-router, react-native-paper, and custom hooks, implementing OTP authentication, push notifications, and media uploads integrated with REST APIs.",
+        "Overcame complex build and deployment challenges using Expo EAS Build, enabling OTA updates and optimizing performance for Android devices."
+      ]
+    },
+    {
+      "role": "Freelance Software Developer",
+      "org": "Various Company · Remote",
+      "period": "Jan 2023 – Present",
+      "points": [
+        "Designed, built, and deployed full-stack web applications for clients using React, Next.js, Node.js, and SQL databases, handling requirements gathering, delivery, and post-launch support.",
+        "Hardened client applications through secure authentication, input validation, dependency and vulnerability review, and deployment configuration aligned with application and network security best practices.",
+        "Built automation workflows and data pipelines for clients, integrating third-party APIs and spreadsheets to eliminate manual processing and feed analytics dashboards and recurring reports."
+      ]
+    },
+    {
+      "role": "Operations Support",
+      "org": "Awesome CX by Transcom · Davao City, Philippines",
+      "period": "Aug 2021 – Jul 2026",
+      "points": [
+        "Maintained and updated data pipelines to keep analytics datasets accurate, current, and aligned with data warehouse sources. Managed data workflows and developed automation solutions that reduced repetitive manual processing and improved reporting efficiency.",
+        "Integrated NetSuite with Google Sheets to support real-time and near-real-time data synchronization for reporting and operational analysis."
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "Quantum Computing and Cybersecurity Hackathon 1st Runner Up",
+      "org": "QCSP x ISC2 Quantum Computing and Cybersecurity Hackathon",
+      "date": "Jun 27, 2026",
+      "image": "images/awards/qcsp-isc2-hackathon.webp",
+      "href": "https://www.facebook.com/photo?fbid=1032036956244263&set=pcb.1032037259577566",
+      "placeholder": null,
+      "description": "Secured 1st Place in the Quantum Computing and Cybersecurity Hackathon (CTF) by solving cybersecurity and quantum computing challenges that demonstrated analytical thinking, teamwork, and technical problem-solving skills."
+    },
+    {
+      "title": "UM-CCE Pre-deployment Workshop Speaker & Mentor for Interns",
+      "org": "JavaScript for Interns - University of Mindanao",
+      "date": "Jun 9, 2026",
+      "image": null,
+      "href": null,
+      "placeholder": "JS",
+      "description": "Conducted an advanced JavaScript workshop covering JS internals, async programming, closures, and the event loop for university interns."
+    },
+    {
+      "title": "DOST STARTer Workshop Mentor Speaker",
+      "org": "START Program - Department of Science and Technology",
+      "date": "Jun 28, 2025",
+      "image": "images/awards/dost-starter-workshop.webp",
+      "href": "https://www.facebook.com/photo?fbid=122140865258611788&set=a.122142817712611788",
+      "placeholder": null,
+      "description": "Delivered a talk on modern front-end development covering HTML5, CSS3, JavaScript (ES6+), ReactJS, UI/UX principles, and responsive design."
+    },
+    {
+      "title": "Hack4Gov 3 Finalist",
+      "org": "DICT Cybersecurity Competition",
+      "date": "Oct 4, 2024",
+      "image": "images/awards/hack4gov-3.webp",
+      "href": "https://www.facebook.com/DICTDavaoRegion/posts/pfbid02aNfpr2TZ2UB7pYDakwKGUx74jackZxqj4RsTHeirkehKJxNGtpGgS9JYuPaPt9xsl",
+      "placeholder": null,
+      "description": "Competed in regionals and selected as wildcard for nationals, tackling web exploitation, network forensics, reverse engineering, and incident response."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "IT Specialist - Databases",
+      "short": "DB",
+      "issuer": "Certiport / Pearson VUE",
+      "description": "Validated expertise in database concepts, design, and SQL query skills.",
+      "href": "https://www.credly.com/badges/eecec977-4a92-4fff-a481-000bd0c5594d"
+    },
+    {
+      "title": "IT Specialist - Network Security",
+      "short": "NS",
+      "issuer": "Certiport / Pearson VUE",
+      "description": "Demonstrated proficiency in network security concepts and practices.",
+      "href": "https://www.credly.com/badges/aebb6621-fe9d-495d-a23c-5581d14a034f"
+    },
+    {
+      "title": "IT Specialist - Java",
+      "short": "JV",
+      "issuer": "Certiport / Pearson VUE",
+      "description": "Demonstrated proficiency in Java programming fundamentals and object-oriented concepts.",
+      "href": "https://www.credly.com/badges/1197b342-f8c7-41dc-adf2-e443bd434f41"
+    }
+  ]
+}

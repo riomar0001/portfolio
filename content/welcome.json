@@ -1,0 +1,9 @@
+{
+  "heading": "Hi, I'm Mario.",
+  "lines": [
+    "Click an icon to open a window.",
+    "Drag windows by their title bar."
+  ],
+  "terminalHint": { "before": "Try the Terminal and type", "command": "help", "after": "." },
+  "cta": "Open Terminal >_"
+}

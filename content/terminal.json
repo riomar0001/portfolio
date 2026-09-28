@@ -1,0 +1,66 @@
+{
+  "prompt": "mario@riomar ~ %",
+  "rootPrompt": "root@riomar ~ #",
+  "inputLabel": "Terminal input",
+  "greeting": "riomarOS terminal. Type 'help' to see available commands.",
+  "maxLines": 200,
+  "help": [
+    "whoami      who is this",
+    "about       short bio",
+    "projects    featured projects",
+    "skills      tools & technologies",
+    "experience  where I have worked",
+    "awards      awards & recognition",
+    "certs       certifications",
+    "contact     how to reach me",
+    "open <app>  open a window (about, projects, skills, ...)",
+    "ask <q>     ask Mau AI",
+    "ls          list apps",
+    "clear       clear the screen"
+  ],
+  "rootHelp": [
+    "sudo su     unlock content management (admin sign-in)",
+    "status      content summary for every app",
+    "last        recent sign-ins",
+    "passwd      change the admin password",
+    "open monitor  visit, chat & login logs",
+    "exit        leave root and sign out"
+  ],
+  "messages": {
+    "projectsTip": "Tip: 'open projects'",
+    "certLink": "Credly",
+    "opening": "opening {app}…",
+    "openingChat": "opening Mau AI…",
+    "noSuchApp": "open: no such app '{app}'. Try 'ls'.",
+    "sudo": "Permission denied. Nice try.",
+    "notFound": "command not found: {cmd}. Type 'help'.",
+    "notRoot": "{cmd}: permission denied. Try 'sudo su'.",
+    "empty": "(none yet)"
+  },
+  "auth": {
+    "emailPrompt": "login:",
+    "passwordPrompt": "[sudo] password for {email}:",
+    "verifying": "verifying credentials…",
+    "failed": "sudo: authentication failure",
+    "notAdmin": "sudo: {email} is not in the sudoers file. This incident will be reported.",
+    "welcome": "root access granted. Content management is unlocked in every app.",
+    "alreadyRoot": "already root.",
+    "summaryTitle": "content on this system:",
+    "exitRoot": "logout — root session closed.",
+    "cancelled": "^C",
+    "locked": "sudo: too many attempts. Try again later."
+  },
+  "passwd": {
+    "current": "Current password:",
+    "next": "New password:",
+    "confirm": "Retype new password:",
+    "mismatch": "passwd: passwords do not match",
+    "updated": "passwd: password updated successfully",
+    "failed": "passwd: {error}"
+  },
+  "last": {
+    "title": "recent sign-ins:",
+    "empty": "(no sign-ins recorded)",
+    "wtmp": "wtmp begins {date}"
+  }
+}

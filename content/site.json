@@ -1,0 +1,30 @@
+{
+  "title": "Mario Jr Inguito — riomarOS",
+  "description": "Portfolio of Mario Jr Inguito, a Software Engineer in Davao City, Philippines, building secure, scalable web and mobile applications.",
+  "lang": "en",
+  "brand": {
+    "name": "riomarOS",
+    "glyph": ">_"
+  },
+  "mobileBreakpoint": 760,
+  "windowControls": {
+    "close": "Close",
+    "minimize": "Minimize"
+  },
+  "menubar": {
+    "links": [
+      { "label": "About", "app": "about" },
+      { "label": "Projects", "app": "projects" },
+      { "label": "Contact", "app": "contact" }
+    ],
+    "status": "Available"
+  },
+  "boot": {
+    "lines": [
+      { "text": "[ ok ] loading kernel modules" },
+      { "text": "[ ok ] mounting /home/mario/projects" },
+      { "text": "[ ok ] hardening session · OWASP Top 10" },
+      { "text": "[ ok ] starting desktop for mario@riomar", "highlight": true }
+    ]
+  }
+}

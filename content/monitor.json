@@ -1,0 +1,97 @@
+{
+  "tabs": {
+    "overview": "Overview",
+    "visits": "Visits",
+    "chats": "Chats",
+    "logins": "Logins",
+    "account": "Account"
+  },
+  "actions": {
+    "refresh": "Refresh",
+    "loading": "Loading…"
+  },
+  "overview": {
+    "visits24h": "Visits · 24h",
+    "visits7d": "Visits · 7d",
+    "visits30d": "Visits · 30d",
+    "unique30d": "Unique IPs · 30d",
+    "appOpens30d": "App opens · 30d",
+    "chats30d": "Chat messages · 30d",
+    "blocked30d": "Chats blocked · 30d",
+    "failedLogins7d": "Failed logins · 7d",
+    "dailyTitle": "Visits per day · last 14 days",
+    "dailyTooltip": "{day}: {visits} visits · {chats} chats",
+    "countries": "Top countries",
+    "browsers": "Browsers",
+    "os": "Operating systems",
+    "devices": "Devices",
+    "apps": "Mini apps opened",
+    "outcomes": "Chat outcomes",
+    "empty": "No data yet",
+    "retention": "Logs are kept for {days} days.",
+    "chatSessions30d": "Chat sessions · 30d"
+  },
+  "columns": {
+    "time": "Time",
+    "ip": "IP",
+    "location": "Location",
+    "browser": "Browser",
+    "apps": "Apps opened",
+    "question": "Question",
+    "reply": "Reply",
+    "outcome": "Outcome",
+    "event": "Event",
+    "account": "Account",
+    "started": "Started",
+    "messages": "Messages",
+    "preview": "First question"
+  },
+  "unknownLocation": "Unknown",
+  "noApps": "—",
+  "empty": "Nothing logged yet.",
+  "events": {
+    "login": "Signed in",
+    "login_failed": "Failed sign-in",
+    "logout": "Signed out",
+    "password_changed": "Password changed",
+    "password_change_failed": "Password change failed"
+  },
+  "outcomes": {
+    "answered": "Answered",
+    "injection": "Injection blocked",
+    "unsafe_input": "Unsafe input",
+    "unsafe_output": "Unsafe output",
+    "leak": "Leak blocked",
+    "off_topic": "Off topic",
+    "too_long": "Too long",
+    "rate_limited": "Rate limited",
+    "error": "Error"
+  },
+  "account": {
+    "title": "Change password",
+    "signedInAs": "Signed in as {email}",
+    "current": "Current password",
+    "next": "New password",
+    "confirm": "Confirm new password",
+    "hint": "At least 12 characters, mixing letters with numbers or symbols.",
+    "submit": "Update password",
+    "saving": "Updating…",
+    "mismatch": "The new passwords don't match.",
+    "success": "Password updated."
+  },
+  "chat": {
+    "blocked": "{n} blocked",
+    "visitor": "Visitor",
+    "assistant": "Mau AI",
+    "latency": "{ms} ms",
+    "open": "Open transcript",
+    "none": "Pick a session in System Monitor → Chats.",
+    "session": "Session {id}",
+    "span": "{start} – {end}"
+  },
+  "pager": {
+    "prev": "← Prev",
+    "next": "Next →",
+    "status": "Page {page} of {pages} · {total} total"
+  }
+}

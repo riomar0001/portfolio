@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-ink: #0f2233;
+  --color-ink-muted: #34505f;
+  --color-sky: #bfe9ff;
+  --color-azure: #0873bf;
+  --color-paper: #faf7f1;
+  --color-desk: #8fd3ff;
+  --color-alert: #ff5b3a;
+  --color-amber: #f2c84b;
+
+  --shadow-tile: 0 8px 22px rgba(14, 70, 120, 0.18);
+  --shadow-tile-pressed: 0 3px 8px rgba(14, 70, 120, 0.18);
+  --shadow-window: 0 24px 60px rgba(14, 70, 120, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Monospace label type used across the OS chrome. Size is set separately. */
+@utility mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+/* Dotted grid over a sky gradient. */
+@utility bg-desktop {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1.3px) 0 0 / 22px 22px,
+    linear-gradient(160deg, #cdeeff 0%, #8fd3ff 45%, #4aaeef 100%);
+}
+
+@utility bg-orb {
+  background: radial-gradient(circle at 30% 28%, #ffffff 0%, #bfe6ff 28%, #4fb3f2 72%, #1f8ad6 100%);
+  box-shadow: inset -30px -40px 80px rgba(10, 80, 140, 0.25);
+}
+
+@utility bg-shard {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12));
+  box-shadow: 0 20px 50px rgba(14, 70, 120, 0.2);
+  border-radius: 28% 72% 60% 40% / 45% 35% 65% 55%;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-desk);
+    overflow: hidden;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    opacity: 0.8;
+  }
+
+  ::selection {
+    background: var(--color-sky);
+    color: var(--color-ink);
+  }
 }

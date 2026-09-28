@@ -1,0 +1,12 @@
+[
+  { "id": "about", "label": "About", "glyph": "", "photo": true, "bg": "#0873bf", "fg": "#faf7f1" },
+  { "id": "projects", "label": "Projects", "glyph": "{ }", "bg": "#bfe9ff", "fg": "#0f2233" },
+  { "id": "skills", "label": "Skills", "glyph": "</>", "bg": "rgba(255,255,255,.6)", "fg": "#0f2233" },
+  { "id": "experience", "label": "Experience", "glyph": "CV", "bg": "#7cc8f8", "fg": "#0f2233" },
+  { "id": "awards", "label": "Awards", "glyph": "★", "bg": "#dff3ff", "fg": "#0f2233" },
+  { "id": "certs", "label": "Certificates", "glyph": "✓", "bg": "rgba(255,255,255,.6)", "fg": "#0f2233" },
+  { "id": "contact", "label": "Contact", "glyph": "@", "bg": "#0873bf", "fg": "#faf7f1" },
+  { "id": "chat", "label": "Mau AI", "glyph": "AI", "bg": "#ffffff", "fg": "#0873bf" },
+  { "id": "terminal", "label": "Terminal", "glyph": ">_", "bg": "#0f2233", "fg": "#bfe9ff" },
+  { "id": "monitor", "label": "Monitor", "glyph": "▤", "bg": "#0f2233", "fg": "#7cc8f8", "rootOnly": true }
+]

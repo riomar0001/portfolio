@@ -1,0 +1,254 @@
+// Portfolio CMS schema. Runs on Supabase Postgres.
+// Every table has RLS enabled with no policies (see the init migration), so the
+// Supabase Data API can't read or write them — only Prisma's server connection can.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Singleton row (id = 1): identity, bio and contact details.
+model Profile {
+  id            Int      @id @default(1)
+  name          String
+  firstName     String   @map("first_name")
+  wordmark      String[]
+  role          String
+  location      String
+  city          String
+  timeZone      String   @map("time_zone")
+  timeZoneLabel String   @map("time_zone_label")
+  photoUrl      String   @map("photo_url")
+  tagline       String
+  availability  String
+  summary       String
+  bio           String[]
+  /// Extra facts only Mau AI uses (services, capabilities). One per entry.
+  aiNotes       String[] @default([]) @map("ai_notes")
+  /// [{ "label": string, "value": string }]
+  facts         Json
+  email         String
+  ctaLabel      String   @map("cta_label")
+  ctaHref       String   @map("cta_href")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("profile")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  imageUrl    String   @map("image_url")
+  github      String
+  demo        String?
+  description String
+  tags        String[]
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder])
+  @@map("projects")
+}
+
+model SkillCategory {
+  id        String   @id @default(cuid())
+  name      String
+  items     String[]
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder])
+  @@map("skill_categories")
+}
+
+model Experience {
+  id        String   @id @default(cuid())
+  role      String
+  org       String
+  /// Display label, e.g. "Jan 2023 – Present".
+  period    String
+  points    String[]
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder])
+  @@map("experiences")
+}
+
+model Award {
+  id          String   @id @default(cuid())
+  title       String
+  org         String
+  /// Display label, e.g. "Jun 27, 2026".
+  date        String
+  imageUrl    String?  @map("image_url")
+  href        String?
+  /// Text shown on the thumbnail when there is no image.
+  placeholder String?
+  description String
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder])
+  @@map("awards")
+}
+
+model Certification {
+  id          String   @id @default(cuid())
+  title       String
+  short       String
+  /// Square (1:1) badge image; falls back to the `short` text when empty.
+  badgeUrl    String?  @map("badge_url")
+  issuer      String
+  description String
+  href        String
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder])
+  @@map("certifications")
+}
+
+model SocialLink {
+  id        String   @id @default(cuid())
+  label     String
+  handle    String
+  href      String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder])
+  @@map("social_links")
+}
+
+/// Fixed-window counters for rate limiting (chat, tracking, sign-in). Keys hold hashed client ids, never raw IPs.
+model RateLimit {
+  key         String   @id
+  count       Int
+  windowStart DateTime @map("window_start")
+
+  @@map("rate_limits")
+}
+
+// ───────────────────────── Activity logs (admin only) ─────────────────────────
+// Client details (IP, location, browser) are captured server-side from request
+// headers. Rows older than LOG_RETENTION_DAYS are purged automatically.
+
+enum DeviceType {
+  desktop
+  mobile
+  tablet
+  other
+}
+
+/// One page load of the portfolio.
+model Visit {
+  id         String       @id @default(uuid()) @db.Uuid
+  ip         String
+  country    String?
+  region     String?
+  city       String?
+  browser    String?
+  os         String?
+  device     DeviceType   @default(desktop)
+  userAgent  String?      @map("user_agent")
+  referrer   String?
+  path       String
+  createdAt  DateTime     @default(now()) @map("created_at")
+  lastSeenAt DateTime     @default(now()) @map("last_seen_at")
+  events     VisitEvent[]
+  chats      ChatLog[]
+
+  @@index([createdAt])
+  @@index([ip])
+  @@map("visits")
+}
+
+/// A mini app opened during a visit.
+model VisitEvent {
+  id        Int      @id @default(autoincrement())
+  visitId   String   @map("visit_id") @db.Uuid
+  visit     Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  app       String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([visitId])
+  @@index([createdAt, app])
+  @@map("visit_events")
+}
+
+enum ChatOutcome {
+  answered
+  injection
+  unsafe_input
+  unsafe_output
+  leak
+  off_topic
+  too_long
+  rate_limited
+  error
+}
+
+/// One Mau AI exchange (question + reply). Exchanges are grouped into sessions — one chat thread per page load.
+model ChatLog {
+  id         Int         @id @default(autoincrement())
+  sessionId  String      @map("session_id") @db.Uuid
+  visitId    String?     @map("visit_id") @db.Uuid
+  visit      Visit?      @relation(fields: [visitId], references: [id], onDelete: SetNull)
+  ip         String
+  country    String?
+  region     String?
+  city       String?
+  browser    String?
+  os         String?
+  device     DeviceType  @default(desktop)
+  question   String
+  reply      String
+  outcome    ChatOutcome
+  openWindow String?     @map("open_window")
+  latencyMs  Int?        @map("latency_ms")
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([sessionId, createdAt])
+  @@index([outcome])
+  @@map("chat_logs")
+}
+
+enum AuthEventType {
+  login
+  login_failed
+  logout
+  password_changed
+  password_change_failed
+}
+
+/// Admin sign-in history and account changes.
+model AuthEvent {
+  id        Int           @id @default(autoincrement())
+  type      AuthEventType
+  email     String?
+  reason    String?
+  ip        String
+  country   String?
+  region    String?
+  city      String?
+  browser   String?
+  os        String?
+  device    DeviceType    @default(desktop)
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("auth_events")
+}

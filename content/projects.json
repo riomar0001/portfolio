@@ -1,0 +1,13 @@
+{
+  "labels": {
+    "github": "View on GitHub ↗",
+    "demo": "Live Demo ↗",
+    "empty": "No projects yet."
+  },
+  "links": [
+    {
+      "label": "More on GitHub →",
+      "href": "https://github.com/riomar0001"
+    }
+  ]
+}
