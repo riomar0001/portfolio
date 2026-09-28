@@ -20,7 +20,7 @@ export function MobileHome() {
       <div className="absolute inset-x-0 top-0 z-5 flex flex-col gap-[18px] p-3.5">
         <div
           data-widget=""
-          className="flex items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/42 px-4 py-3.5 shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-edge/70 bg-glass/42 px-4 py-3.5 shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
         >
           <div>
             <div className="text-[20px] leading-[1.05] font-extrabold tracking-[-.02em]">{profile.name}</div>

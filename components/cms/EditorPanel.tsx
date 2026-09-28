@@ -66,7 +66,7 @@ export function EditorPanel({ target }: { target: EditorTarget }) {
 
   return (
     <div ref={rootRef} className="flex min-h-full flex-col">
-      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-white/70 bg-white/65 px-4 py-2.5 backdrop-blur-xl">
+      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-edge/70 bg-glass/65 px-4 py-2.5 backdrop-blur-xl">
         <button
           type="button"
           onClick={closeEditor}
@@ -94,16 +94,16 @@ export function EditorPanel({ target }: { target: EditorTarget }) {
         </form>
       </ImageExportContext>
 
-      <footer className="sticky bottom-0 flex flex-wrap items-center justify-end gap-2 border-t border-white/70 bg-white/65 px-4 py-2.5 backdrop-blur-xl">
+      <footer className="sticky bottom-0 flex flex-wrap items-center justify-end gap-2 border-t border-edge/70 bg-glass/65 px-4 py-2.5 backdrop-blur-xl">
         {result && !result.ok && (
-          <span role="alert" className="mr-auto text-[12px] font-semibold text-alert">
+          <span role="alert" className="mr-auto text-[12px] font-semibold text-danger">
             {interpolate(cms.editor.error, { message: result.error })}
           </span>
         )}
         <button
           type="button"
           onClick={closeEditor}
-          className="cursor-pointer rounded-[10px] border border-ink/10 bg-white/80 px-4 py-1.5 text-[13px] font-semibold hover:bg-white"
+          className="cursor-pointer rounded-[10px] border border-ink/10 bg-glass/80 px-4 py-1.5 text-[13px] font-semibold hover:bg-glass"
         >
           {cms.actions.cancel}
         </button>

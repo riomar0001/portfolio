@@ -37,7 +37,7 @@ export function VisitsPanel({ refreshKey }: { refreshKey: number }) {
         r.apps.length ? (
           <div className="flex flex-wrap gap-1">
             {r.apps.map((app, i) => (
-              <span key={i} className="mono rounded-full border border-ink/15 bg-white/70 px-1.5 text-[10px]">
+              <span key={i} className="mono rounded-full border border-ink/15 bg-glass/70 px-1.5 text-[10px]">
                 {app}
               </span>
             ))}
@@ -67,7 +67,7 @@ export function ChatsPanel({ refreshKey }: { refreshKey: number }) {
         <span className="flex flex-col gap-0.5">
           <span className="font-semibold tabular-nums">{r.exchanges.length}</span>
           {r.blocked > 0 && (
-            <span className="mono w-fit rounded-full border border-alert/60 bg-alert/10 px-1.5 text-[10px]">
+            <span className="mono w-fit rounded-full border border-danger/60 bg-danger/10 px-1.5 text-[10px]">
               {interpolate(monitor.chat.blocked, { n: String(r.blocked) })}
             </span>
           )}
@@ -109,7 +109,7 @@ export function LoginsPanel({ refreshKey }: { refreshKey: number }) {
     {
       header: c.event,
       cell: (r) => (
-        <span className={cn("font-semibold", r.type.endsWith("failed") && "text-alert")}>
+        <span className={cn("font-semibold", r.type.endsWith("failed") && "text-danger")}>
           {monitor.events[r.type] ?? r.type}
           {r.reason && <span className="block text-[11px] font-normal text-ink-muted">{r.reason}</span>}
         </span>

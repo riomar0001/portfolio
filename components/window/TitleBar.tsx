@@ -4,9 +4,9 @@ import { cn } from "@/lib/cn";
 import type { WindowVariant } from "@/types/content";
 
 const barStyles: Record<WindowVariant, { bar: string; file: string }> = {
-  glass: { bar: "border-white/70 bg-white/30 text-ink", file: "text-ink-muted" },
-  note: { bar: "border-white/70 bg-[rgba(160,220,255,.5)] text-ink", file: "text-ink-muted" },
-  dark: { bar: "border-white/14 bg-white/6 text-white", file: "text-[#b9cedd]" },
+  glass: { bar: "border-edge/70 bg-glass/30 text-ink", file: "text-ink-muted" },
+  note: { bar: "border-edge/70 bg-note-bar text-ink", file: "text-ink-muted" },
+  dark: { bar: "border-cream/14 bg-cream/6 text-white", file: "text-[#b9cedd]" },
 };
 
 interface TitleBarProps {
@@ -33,14 +33,14 @@ export function TitleBar({ ref, title, file, variant, onClose, onMinimize }: Tit
         title={close}
         aria-label={close}
         onClick={onClose}
-        className="size-[13px] cursor-pointer rounded-full border border-white/70 bg-alert"
+        className="size-[13px] cursor-pointer rounded-full border border-edge/70 bg-alert"
       />
       <button
         type="button"
         title={minimize}
         aria-label={minimize}
         onClick={onMinimize}
-        className="size-[13px] cursor-pointer rounded-full border border-white/70 bg-amber"
+        className="size-[13px] cursor-pointer rounded-full border border-edge/70 bg-amber"
       />
       <span className="mono flex-1 text-center text-[12px] font-medium">{title}</span>
       <span className={cn("mono text-[12px]", s.file)}>{file}</span>

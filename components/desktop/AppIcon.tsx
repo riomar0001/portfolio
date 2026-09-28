@@ -25,7 +25,7 @@ export function AppIcon({ app, className }: { app: DesktopApp; className?: strin
       onClick={(e) => openWindow(app.id, e.currentTarget)}
       {...hover}
       className={cn(
-        "flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] px-1 py-1.5 hover:bg-white/30",
+        "flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] px-1 py-1.5 hover:bg-glass/30",
         className,
       )}
     >

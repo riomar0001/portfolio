@@ -7,7 +7,7 @@ import { interpolate } from "@/lib/format";
 
 const a = monitor.account;
 const control =
-  "w-full rounded-lg border border-white/80 bg-white/75 px-3 py-2 text-[14px] text-ink outline-none focus:border-azure";
+  "w-full rounded-lg border border-field bg-glass/75 px-3 py-2 text-[14px] text-ink outline-none focus:border-azure";
 
 export function AccountPanel() {
   const { rootEmail, changePassword } = useCms();
@@ -44,7 +44,7 @@ export function AccountPanel() {
       ))}
       <p className="text-[11px] text-ink-muted">{a.hint}</p>
       {message && (
-        <p role="status" className={message.ok ? "text-[12px] font-semibold" : "text-[12px] font-semibold text-alert"}>
+        <p role="status" className={message.ok ? "text-[12px] font-semibold" : "text-[12px] font-semibold text-danger"}>
           {message.text}
         </p>
       )}

@@ -21,14 +21,14 @@ export function CertificatesApp() {
           <div key={cert.id} className="flex flex-col gap-2">
             <ExternalLink
               href={cert.href}
-              className="flex flex-1 flex-col gap-2.5 rounded-xl border border-white/70 bg-white/50 p-3.5 shadow-tile transition-[translate,box-shadow] duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:opacity-100 hover:shadow-tile-pressed"
+              className="flex flex-1 flex-col gap-2.5 rounded-xl border border-edge/70 bg-glass/50 p-3.5 shadow-tile transition-[translate,box-shadow] duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:opacity-100 hover:shadow-tile-pressed"
             >
               {cert.badgeUrl ? (
                 <span className="relative size-16 overflow-hidden rounded-xl">
                   <Image src={cert.badgeUrl} alt={`${cert.title} badge`} fill sizes="64px" className="object-contain" />
                 </span>
               ) : (
-                <span className="mono flex size-[52px] items-center justify-center rounded-full border border-white/70 bg-azure text-[12px] font-semibold text-paper">
+                <span className="mono flex size-[52px] items-center justify-center rounded-full border border-edge/70 bg-azure text-[12px] font-semibold text-white">
                   {cert.short}
                 </span>
               )}

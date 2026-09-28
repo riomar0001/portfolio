@@ -1,23 +1,91 @@
 @import "tailwindcss";
 
+/*
+ * Theme tokens. Semantic colours are CSS variables that flip with
+ * <html data-theme="light|dark"> (set before first paint by the inline script
+ * in app/layout.tsx). Every text/surface pair is WCAG AA in both themes.
+ */
+:root {
+  color-scheme: light;
+  --ink: #0f2233; /* primary text */
+  --ink-muted: #34505f; /* secondary text — 6.4:1 on windows */
+  --paper: #faf7f1; /* text on --ink fills (selected chips, tooltips) */
+  --sky: #bfe9ff; /* soft accent fill, dark text on top */
+  --desk: #8fd3ff; /* page background */
+  --glass: #ffffff; /* window / card / input surfaces (used with opacity) */
+  --edge: #ffffff; /* hairline borders (used with opacity) */
+  --field: rgba(15, 34, 51, 0.22); /* text-input outline */
+  --danger: #b3321a; /* error text & destructive actions — 4.7:1 on windows */
+  --bar: #0873bf; /* chart marks */
+  --note: rgba(191, 233, 255, 0.55);
+  --note-bar: rgba(160, 220, 255, 0.5);
+  --wordmark: rgba(255, 255, 255, 0.95);
+  --wall-dots: rgba(255, 255, 255, 0.4);
+  --wall: linear-gradient(160deg, #cdeeff 0%, #8fd3ff 45%, #4aaeef 100%);
+  --orb: radial-gradient(circle at 30% 28%, #ffffff 0%, #bfe6ff 28%, #4fb3f2 72%, #1f8ad6 100%);
+  --orb-shade: rgba(10, 80, 140, 0.25);
+  --shard: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12));
+  --shadow-color: rgba(14, 70, 120, 0.18);
+  --shadow-color-strong: rgba(14, 70, 120, 0.28);
+  --highlight: rgba(255, 255, 255, 0.6);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e6eff6;
+  --ink-muted: #9db4c5; /* 7.2:1 on windows */
+  --paper: #0c1a27;
+  --sky: #1f4a6b; /* light text on top — 8:1 */
+  --desk: #07131e;
+  --glass: #10283b;
+  --edge: #2a4458; /* hairlines: quiet, just enough to separate glass layers */
+  --field: rgba(157, 180, 197, 0.35);
+  --danger: #ff9985; /* 7.5:1 on windows */
+  --bar: #4aa3e6; /* chart marks — 5.7:1 on windows */
+  --note: rgba(22, 56, 84, 0.65);
+  --note-bar: rgba(26, 64, 94, 0.5); /* keeps muted title text ≥ 4.5:1 */
+  --wordmark: rgba(191, 233, 255, 0.35);
+  --wall-dots: rgba(191, 233, 255, 0.1);
+  --wall: linear-gradient(160deg, #0a1b2b 0%, #0b2438 45%, #0c3553 100%);
+  --orb: radial-gradient(circle at 30% 28%, #3f7fae 0%, #1c4c72 30%, #0f3150 72%, #0a2238 100%);
+  --orb-shade: rgba(0, 0, 0, 0.35);
+  --shard: linear-gradient(135deg, rgba(191, 233, 255, 0.16), rgba(191, 233, 255, 0.04));
+  --shadow-color: rgba(0, 0, 0, 0.35);
+  --shadow-color-strong: rgba(0, 0, 0, 0.5);
+  --highlight: rgba(191, 233, 255, 0.12);
+}
+
 @theme inline {
   --font-sans: var(--font-schibsted), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Semantic — follow the theme. */
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-sky: var(--sky);
+  --color-desk: var(--desk);
+  --color-glass: var(--glass);
+  --color-edge: var(--edge);
+  --color-field: var(--field);
+  --color-danger: var(--danger);
+  --color-bar: var(--bar);
+  --color-note: var(--note);
+  --color-note-bar: var(--note-bar);
+
+  --shadow-tile: 0 8px 22px var(--shadow-color);
+  --shadow-tile-pressed: 0 3px 8px var(--shadow-color);
+  --shadow-window: 0 24px 60px var(--shadow-color-strong), inset 0 1px 0 var(--highlight);
 }
 
 @theme {
-  --color-ink: #0f2233;
-  --color-ink-muted: #34505f;
-  --color-sky: #bfe9ff;
-  --color-azure: #0873bf;
-  --color-paper: #faf7f1;
-  --color-desk: #8fd3ff;
-  --color-alert: #ff5b3a;
-  --color-amber: #f2c84b;
-
-  --shadow-tile: 0 8px 22px rgba(14, 70, 120, 0.18);
-  --shadow-tile-pressed: 0 3px 8px rgba(14, 70, 120, 0.18);
-  --shadow-window: 0 24px 60px rgba(14, 70, 120, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  /* Fixed — identical in both themes (always-dark chrome, brand accents). */
+  --color-azure: #0873bf; /* white text on it: 5.0:1 */
+  --color-navy: #0f2233;
+  --color-cream: #faf7f1;
+  --color-ice: #bfe9ff;
+  --color-alert: #ff5b3a; /* window close control */
+  --color-amber: #f2c84b; /* window minimise control */
 }
 
 /* Monospace label type used across the OS chrome. Size is set separately. */
@@ -26,21 +94,21 @@
   letter-spacing: 0.01em;
 }
 
-/* Dotted grid over a sky gradient. */
+/* Dotted grid over the wallpaper gradient. */
 @utility bg-desktop {
   background:
-    radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1.3px) 0 0 / 22px 22px,
-    linear-gradient(160deg, #cdeeff 0%, #8fd3ff 45%, #4aaeef 100%);
+    radial-gradient(var(--wall-dots) 1px, transparent 1.3px) 0 0 / 22px 22px,
+    var(--wall);
 }
 
 @utility bg-orb {
-  background: radial-gradient(circle at 30% 28%, #ffffff 0%, #bfe6ff 28%, #4fb3f2 72%, #1f8ad6 100%);
-  box-shadow: inset -30px -40px 80px rgba(10, 80, 140, 0.25);
+  background: var(--orb);
+  box-shadow: inset -30px -40px 80px var(--orb-shade);
 }
 
 @utility bg-shard {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12));
-  box-shadow: 0 20px 50px rgba(14, 70, 120, 0.2);
+  background: var(--shard);
+  box-shadow: 0 20px 50px var(--shadow-color);
   border-radius: 28% 72% 60% 40% / 45% 35% 65% 55%;
 }
 
@@ -66,4 +134,16 @@
     background: var(--color-sky);
     color: var(--color-ink);
   }
+}
+
+/* Applied for ~400ms while the theme switches (see lib/theme.ts). */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease !important;
 }

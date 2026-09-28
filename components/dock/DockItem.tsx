@@ -27,7 +27,7 @@ export function DockItem({ app }: { app: DesktopApp }) {
     >
       <span
         ref={labelRef}
-        className="mono pointer-events-none absolute bottom-[calc(100%+34px)] left-1/2 -translate-x-1/2 rounded-lg bg-ink/85 px-[9px] py-1 text-[11px] whitespace-nowrap text-white opacity-0"
+        className="mono pointer-events-none absolute bottom-[calc(100%+34px)] left-1/2 -translate-x-1/2 rounded-lg bg-navy/90 px-[9px] py-1 text-[11px] whitespace-nowrap text-white opacity-0"
         style={{ transform: "translateY(6px)" }}
       >
         {app.label}

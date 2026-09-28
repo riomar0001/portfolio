@@ -14,7 +14,7 @@ export function Wordmark({ className, stroke = 1.5 }: { className?: string; stro
         "pointer-events-none absolute leading-[.85] font-extrabold tracking-[-.05em] text-transparent select-none",
         className,
       )}
-      style={{ WebkitTextStroke: `${stroke}px rgba(255,255,255,.95)` }}
+      style={{ WebkitTextStroke: `${stroke}px var(--wordmark)` }}
     >
       {profile.wordmark.map((word, i) => (
         <span key={word}>

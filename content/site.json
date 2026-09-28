@@ -13,18 +13,40 @@
   },
   "menubar": {
     "links": [
-      { "label": "About", "app": "about" },
-      { "label": "Projects", "app": "projects" },
-      { "label": "Contact", "app": "contact" }
+      {
+        "label": "About",
+        "app": "about"
+      },
+      {
+        "label": "Projects",
+        "app": "projects"
+      },
+      {
+        "label": "Contact",
+        "app": "contact"
+      }
     ],
     "status": "Available"
   },
   "boot": {
     "lines": [
-      { "text": "[ ok ] loading kernel modules" },
-      { "text": "[ ok ] mounting /home/mario/projects" },
-      { "text": "[ ok ] hardening session · OWASP Top 10" },
-      { "text": "[ ok ] starting desktop for mario@riomar", "highlight": true }
+      {
+        "text": "[ ok ] loading kernel modules"
+      },
+      {
+        "text": "[ ok ] mounting /home/mario/projects"
+      },
+      {
+        "text": "[ ok ] hardening session · OWASP Top 10"
+      },
+      {
+        "text": "[ ok ] starting desktop for mario@riomar",
+        "highlight": true
+      }
     ]
+  },
+  "themeToggle": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
   }
 }

@@ -30,7 +30,7 @@ export function AdminBar({ entity, item, className }: AdminBarProps) {
       <button
         type="button"
         onClick={() => openEditor({ entity, item, windowId })}
-        className="cursor-pointer rounded-md bg-ink px-2.5 py-1 text-paper hover:bg-azure"
+        className="cursor-pointer rounded-md bg-ink px-2.5 py-1 text-paper hover:bg-azure hover:text-white"
       >
         {entity === "profile" ? cms.actions.editProfile : cms.actions.add}
       </button>

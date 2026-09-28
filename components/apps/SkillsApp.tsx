@@ -30,8 +30,8 @@ export function SkillsApp() {
                   aria-selected={i === index}
                   onClick={() => setSelectedId(c.id)}
                   className={cn(
-                    "flex cursor-pointer gap-1.5 rounded-full border border-white/70 px-3 py-[7px] text-[13px] font-semibold",
-                    i === index ? "bg-ink text-paper" : "bg-white/50 text-ink",
+                    "flex cursor-pointer gap-1.5 rounded-full border border-edge/70 px-3 py-[7px] text-[13px] font-semibold",
+                    i === index ? "bg-ink text-paper" : "bg-glass/50 text-ink",
                   )}
                 >
                   {c.name}
@@ -47,7 +47,7 @@ export function SkillsApp() {
               {category.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-[10px] border border-white/70 bg-white/50 px-3.5 py-[9px] text-[14px] font-medium shadow-tile"
+                  className="rounded-[10px] border border-edge/70 bg-glass/50 px-3.5 py-[9px] text-[14px] font-medium shadow-tile"
                 >
                   {item}
                 </li>

@@ -24,7 +24,7 @@ export function ProjectsApp() {
     <>
       <AdminBar entity="projects" />
       <div className="flex min-h-full flex-wrap">
-        <div className="flex flex-[1_1_200px] flex-col gap-1.5 border-r border-white/70 bg-white/30 p-2.5">
+        <div className="flex flex-[1_1_200px] flex-col gap-1.5 border-r border-edge/70 bg-glass/30 p-2.5">
           {projects.map((p, i) => (
             <button
               key={p.id}
@@ -50,7 +50,7 @@ export function ProjectsApp() {
 
         {project ? (
           <article className="flex min-w-0 flex-[2.4_1_320px] flex-col gap-3.5 p-[18px]">
-            <div className="relative aspect-video w-full max-w-[420px] overflow-hidden rounded-[10px] border border-white/70 shadow-tile">
+            <div className="relative aspect-video w-full max-w-[420px] overflow-hidden rounded-[10px] border border-edge/70 shadow-tile">
               <Image src={project.imageUrl} alt={project.title} fill sizes="420px" className="object-cover" />
             </div>
             <div className="mono flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-muted">
@@ -63,7 +63,7 @@ export function ProjectsApp() {
             <p className="text-[14px] leading-[1.6] text-pretty">{project.description}</p>
             <div className="flex flex-wrap gap-1.5">
               {project.tags.map((tag) => (
-                <span key={tag} className="mono rounded-full border border-white/70 px-2.5 py-[5px] text-[11px]">
+                <span key={tag} className="mono rounded-full border border-edge/70 px-2.5 py-[5px] text-[11px]">
                   {tag}
                 </span>
               ))}

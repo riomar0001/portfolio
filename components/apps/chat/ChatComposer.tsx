@@ -25,7 +25,7 @@ export function ChatComposer({ value, onChange, onSubmit }: ChatComposerProps) {
   }, [value]);
 
   return (
-    <div className="flex items-end gap-2 border-t border-white/70 bg-white/25 p-3">
+    <div className="flex items-end gap-2 border-t border-edge/70 bg-glass/25 p-3">
       <textarea
         ref={ref}
         rows={1}
@@ -40,7 +40,7 @@ export function ChatComposer({ value, onChange, onSubmit }: ChatComposerProps) {
         placeholder={chat.placeholder}
         maxLength={chat.maxInputChars}
         aria-label={chat.inputLabel}
-        className="min-w-0 flex-1 resize-none rounded-xl border border-white/80 bg-white/70 px-3.5 py-[11px] text-[14px] leading-[1.4] text-ink outline-none"
+        className="min-w-0 flex-1 resize-none rounded-xl border border-field bg-glass/70 px-3.5 py-[11px] text-[14px] leading-[1.4] text-ink outline-none"
       />
       <button
         type="button"

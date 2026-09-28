@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useWindowManager } from "@/context/WindowManagerContext";
 import { useClock } from "@/hooks/useClock";
+import { useTheme } from "@/hooks/useTheme";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { site } from "@/lib/content";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -12,6 +13,8 @@ export function MenuBar() {
   const { profile } = usePortfolio();
   const clock = useClock(profile.timeZone);
   const pulseRef = useRef<HTMLSpanElement>(null);
+  const { theme, toggle } = useTheme();
+  const themeLabel = theme === "dark" ? site.themeToggle.toLight : site.themeToggle.toDark;
 
   useGSAP(() => {
     gsap.to(pulseRef.current, { scale: 1.8, opacity: 0.3, duration: 0.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
@@ -20,11 +23,11 @@ export function MenuBar() {
   return (
     <header
       data-menubar=""
-      className="mono absolute inset-x-0 top-0 z-150 flex h-[34px] items-center justify-between gap-4 border-b border-white/70 bg-white/50 px-3.5 text-[12px] backdrop-blur-[18px] backdrop-saturate-160"
+      className="mono absolute inset-x-0 top-0 z-150 flex h-[34px] items-center justify-between gap-4 border-b border-edge/70 bg-glass/50 px-3.5 text-[12px] backdrop-blur-[18px] backdrop-saturate-160"
     >
       <nav className="flex min-w-0 items-center gap-[18px]">
         <span className="flex items-center gap-2 font-semibold">
-          <span className="flex size-[18px] items-center justify-center rounded-[5px] border border-white/70 bg-sky text-[8px]">
+          <span className="flex size-[18px] items-center justify-center rounded-[5px] border border-edge/70 bg-sky text-[8px]">
             {site.brand.glyph}
           </span>
           {site.brand.name}
@@ -46,6 +49,15 @@ export function MenuBar() {
           <span ref={pulseRef} className="size-[7px] rounded-full bg-azure" />
           {site.menubar.status}
         </span>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={themeLabel}
+          title={themeLabel}
+          className="flex size-6 cursor-pointer items-center justify-center rounded-md text-[14px] leading-none hover:bg-glass/60"
+        >
+          <span aria-hidden>{theme === "dark" ? "☀" : "☾"}</span>
+        </button>
         <span>{clock.menu}</span>
       </div>
     </header>

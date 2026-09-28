@@ -13,7 +13,7 @@ export type ImageExporters = Map<string, () => Promise<Blob | null>>;
 export const ImageExportContext = createContext<ImageExporters | null>(null);
 
 const control =
-  "w-full rounded-[10px] border border-ink/10 bg-white/80 px-3 py-2 text-[14px] text-ink shadow-[inset_0_1px_2px_rgba(15,34,51,.06)] outline-none transition focus:border-azure focus:bg-white focus:ring-2 focus:ring-azure/20";
+  "w-full rounded-[10px] border border-field bg-glass/80 px-3 py-2 text-[14px] text-ink shadow-[inset_0_1px_2px_rgba(15,34,51,.06)] outline-none transition focus:border-azure focus:bg-glass focus:ring-2 focus:ring-azure/20";
 
 /** Long-form fields span the full editor width; short ones share rows. */
 export const isWideField = (field: FieldDef) =>
@@ -31,7 +31,7 @@ export function FieldInput({ field, defaultValue, error }: FieldInputProps) {
     <span className="flex items-baseline justify-between gap-2">
       <span className="text-[12px] font-semibold text-ink">
         {field.label}
-        {field.required && <span className="text-alert"> *</span>}
+        {field.required && <span className="text-danger"> *</span>}
       </span>
       {field.hint && <span className="text-[11px] text-ink-muted">{field.hint}</span>}
     </span>
@@ -50,7 +50,7 @@ export function FieldInput({ field, defaultValue, error }: FieldInputProps) {
           <Control id={id} field={field} defaultValue={defaultValue} />
         </label>
       )}
-      {error && <span className="text-[12px] font-semibold text-alert">{error}</span>}
+      {error && <span className="text-[12px] font-semibold text-danger">{error}</span>}
     </div>
   );
 }
@@ -116,7 +116,7 @@ function ImageField({ field, current }: { field: FieldDef; current: string }) {
     setRemoved(false);
   };
 
-  const button = "mono cursor-pointer rounded-md border border-ink/15 bg-white/80 px-2.5 py-1 text-[11px] hover:bg-white";
+  const button = "mono cursor-pointer rounded-md border border-ink/15 bg-glass/80 px-2.5 py-1 text-[11px] hover:bg-glass";
 
   return (
     <div
@@ -138,7 +138,7 @@ function ImageField({ field, current }: { field: FieldDef; current: string }) {
         <button
           type="button"
           onClick={() => fileInput.current?.click()}
-          className="flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg bg-white/50 text-[12px] text-ink-muted hover:bg-white/70"
+          className="flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg bg-glass/50 text-[12px] text-ink-muted hover:bg-glass/70"
           style={{ aspectRatio: String(aspect), maxWidth: aspect < 1.2 ? 320 : undefined }}
         >
           <span className="text-[22px]">＋</span>

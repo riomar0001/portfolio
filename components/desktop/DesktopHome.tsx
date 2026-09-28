@@ -20,7 +20,7 @@ export function DesktopHome() {
       <aside className="absolute top-[18px] right-[18px] z-5 flex flex-col items-end gap-3">
         <div
           data-widget=""
-          className="rounded-[14px] border border-white/70 bg-white/42 px-[18px] py-3.5 text-right shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
+          className="rounded-[14px] border border-edge/70 bg-glass/42 px-[18px] py-3.5 text-right shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
         >
           <div className="text-[44px] leading-none font-extrabold tracking-[-.04em] tabular-nums">{clock.big}</div>
           <div className="mono mt-1.5 text-[11px] text-ink-muted">
@@ -29,7 +29,7 @@ export function DesktopHome() {
         </div>
         <div
           data-widget=""
-          className="max-w-[260px] rounded-[14px] border border-white/35 bg-[rgba(12,30,48,.55)] px-3.5 py-3 text-[13px] leading-[1.45] text-white shadow-tile backdrop-blur-[18px]"
+          className="max-w-[260px] rounded-[14px] border border-edge/35 bg-[rgba(12,30,48,.55)] px-3.5 py-3 text-[13px] leading-[1.45] text-white shadow-tile backdrop-blur-[18px]"
         >
           {profile.tagline}
         </div>

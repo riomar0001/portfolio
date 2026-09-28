@@ -19,7 +19,7 @@ export function AppTile({ app, size = "md", ref }: { app: DesktopApp; size?: key
       ref={ref}
       data-tile=""
       className={cn(
-        "mono relative flex items-center justify-center overflow-hidden border border-white/70 font-semibold shadow-tile",
+        "mono relative flex items-center justify-center overflow-hidden border border-edge/70 font-semibold shadow-tile",
         s.box,
       )}
       style={{ background: app.bg, color: app.fg }}

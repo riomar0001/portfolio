@@ -32,10 +32,10 @@ interface LogTableProps<T> {
 export function LogTable<T>({ columns, rows, rowKey, loading, error, page, pageCount, total, onPage, onOpen, openLabel, activeKey }: LogTableProps<T>) {
   return (
     <div className="flex flex-col gap-3">
-      {error && <p className="text-[12px] font-semibold text-alert">{error}</p>}
-      <div className={cn("overflow-x-auto rounded-xl border border-white/70 bg-white/40 transition-opacity", loading && "opacity-60")}>
+      {error && <p className="text-[12px] font-semibold text-danger">{error}</p>}
+      <div className={cn("overflow-x-auto rounded-xl border border-edge/70 bg-glass/40 transition-opacity", loading && "opacity-60")}>
         <table className="w-full min-w-[720px] border-collapse text-left text-[12px]">
-          <thead className="mono sticky top-0 bg-white/80 text-[10px] text-ink-muted uppercase backdrop-blur">
+          <thead className="mono sticky top-0 bg-glass/80 text-[10px] text-ink-muted uppercase backdrop-blur">
             <tr>
               {columns.map((c) => (
                 <th key={c.header} scope="col" className={cn("px-3 py-2 font-medium", c.className)}>
@@ -65,8 +65,8 @@ export function LogTable<T>({ columns, rows, rowKey, loading, error, page, pageC
                       : undefined
                   }
                   className={cn(
-                    "border-t border-white/70 align-top odd:bg-white/25",
-                    onOpen && "cursor-pointer outline-none hover:bg-white/60 focus-visible:bg-white/60",
+                    "border-t border-edge/70 align-top odd:bg-glass/25",
+                    onOpen && "cursor-pointer outline-none hover:bg-glass/60 focus-visible:bg-glass/60",
                     activeKey === key && "bg-sky/60 odd:bg-sky/60",
                   )}
                 >
@@ -100,7 +100,7 @@ export function LogTable<T>({ columns, rows, rowKey, loading, error, page, pageC
 
 function Pager({ page, pageCount, total, loading, onPage }: { page: number; pageCount: number; total: number; loading: boolean; onPage: (p: number) => void }) {
   const button =
-    "mono cursor-pointer rounded-md border border-ink/15 bg-white/70 px-2.5 py-1 text-[11px] hover:bg-white disabled:cursor-default disabled:opacity-40";
+    "mono cursor-pointer rounded-md border border-ink/15 bg-glass/70 px-2.5 py-1 text-[11px] hover:bg-glass disabled:cursor-default disabled:opacity-40";
   return (
     <nav className="flex items-center justify-between gap-3" aria-label="Pagination">
       <button type="button" className={button} disabled={page <= 1 || loading} onClick={() => onPage(page - 1)}>

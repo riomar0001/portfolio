@@ -31,7 +31,7 @@ export function ItemActions({ entity, item, className }: ItemActionsProps) {
       setConfirming(false);
     });
 
-  const button = "cursor-pointer rounded-md border border-ink/20 bg-white/70 px-2 py-0.5 disabled:opacity-50";
+  const button = "cursor-pointer rounded-md border border-ink/20 bg-glass/70 px-2 py-0.5 disabled:opacity-50";
 
   return (
     <div className={cn("mono flex flex-wrap items-center gap-1.5 text-[11px]", className)}>
@@ -40,14 +40,14 @@ export function ItemActions({ entity, item, className }: ItemActionsProps) {
       </button>
       <button
         type="button"
-        className={cn(button, confirming && "border-alert bg-alert text-white")}
+        className={cn(button, confirming && "border-danger bg-danger text-paper")}
         onClick={() => (confirming ? remove() : setConfirming(true))}
         onBlur={() => setConfirming(false)}
         disabled={pending}
       >
         {confirming ? cms.actions.confirmDelete : cms.actions.delete}
       </button>
-      {error && <span className="text-alert">{error}</span>}
+      {error && <span className="text-danger">{error}</span>}
     </div>
   );
 }

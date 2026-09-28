@@ -13,9 +13,9 @@ import { ResizeHandles } from "./ResizeHandles";
 import { TitleBar } from "./TitleBar";
 
 const frameStyles: Record<WindowVariant, string> = {
-  glass: "bg-white/42 text-ink",
-  note: "bg-[rgba(191,233,255,.55)] text-ink",
-  dark: "bg-[rgba(7,18,30,.93)] text-paper",
+  glass: "bg-glass/42 text-ink",
+  note: "bg-note text-ink",
+  dark: "bg-[rgba(7,18,30,.93)] text-cream", // the terminal stays dark in both themes
 };
 
 /** Draggable, resizable glass window. Width and height caps come from CSS vars so drag-resizing can override them inline. */
@@ -48,7 +48,7 @@ export function Window({ config, children }: { config: WindowConfig; children: R
       onMouseDown={() => focusWindow(config.id)}
       style={style}
       className={cn(
-        "absolute flex max-h-(--win-max-h) w-(--win-w) flex-col overflow-hidden rounded-[18px] border border-white/70 shadow-window backdrop-blur-[24px] backdrop-saturate-160",
+        "absolute flex max-h-(--win-max-h) w-(--win-w) flex-col overflow-hidden rounded-[18px] border border-edge/70 shadow-window backdrop-blur-[24px] backdrop-saturate-160",
         frameStyles[config.variant],
       )}
     >

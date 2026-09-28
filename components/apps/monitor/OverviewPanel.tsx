@@ -26,7 +26,7 @@ export function OverviewPanel({ data }: { data: Overview }) {
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
         {tiles.map(([name, value]) => (
-          <div key={name} className="rounded-xl border border-white/70 bg-white/50 px-3 py-2.5">
+          <div key={name} className="rounded-xl border border-edge/70 bg-glass/50 px-3 py-2.5">
             <div className="mono text-[10px] text-ink-muted uppercase">{name}</div>
             <div className="text-[26px] leading-tight font-extrabold tracking-[-.03em] tabular-nums">
               {value.toLocaleString()}
@@ -60,7 +60,7 @@ function DailyBars({ daily }: { daily: Overview["daily"] }) {
   const active = hover === null ? null : daily[hover];
 
   return (
-    <figure className="rounded-xl border border-white/70 bg-white/50 p-3">
+    <figure className="rounded-xl border border-edge/70 bg-glass/50 p-3">
       <figcaption className="mono mb-2 flex justify-between text-[11px] text-ink-muted">
         <span>{o.dailyTitle}</span>
         <span className="tabular-nums">max {max}</span>
@@ -88,7 +88,7 @@ function DailyBars({ daily }: { daily: Overview["daily"] }) {
               aria-label={`${short(d.day)}: ${d.visits} visits`}
             >
               <div
-                className={`w-full rounded-t-[4px] bg-azure transition-opacity ${hover !== null && hover !== i ? "opacity-50" : ""}`}
+                className={`w-full rounded-t-[4px] bg-bar transition-opacity ${hover !== null && hover !== i ? "opacity-50" : ""}`}
                 style={{ height: `${(d.visits / max) * 100}%`, minHeight: d.visits ? 2 : 0 }}
               />
             </div>
@@ -107,7 +107,7 @@ function DailyBars({ daily }: { daily: Overview["daily"] }) {
 function TopList({ title, items }: { title: string; items: Count[] }) {
   const max = Math.max(1, ...items.map((i) => i.count));
   return (
-    <section className="rounded-xl border border-white/70 bg-white/50 p-3">
+    <section className="rounded-xl border border-edge/70 bg-glass/50 p-3">
       <h4 className="mono mb-2 text-[11px] text-ink-muted uppercase">{title}</h4>
       {items.length === 0 ? (
         <p className="mono text-[11px] text-ink-muted">{o.empty}</p>
@@ -120,7 +120,7 @@ function TopList({ title, items }: { title: string; items: Count[] }) {
                 <span className="font-semibold tabular-nums">{item.count}</span>
               </div>
               <div className="mt-0.5 h-1.5 rounded-full bg-ink/10">
-                <div className="h-full rounded-full bg-azure" style={{ width: `${(item.count / max) * 100}%` }} />
+                <div className="h-full rounded-full bg-bar" style={{ width: `${(item.count / max) * 100}%` }} />
               </div>
             </li>
           ))}

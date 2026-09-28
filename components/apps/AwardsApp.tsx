@@ -16,12 +16,12 @@ export function AwardsApp() {
       <div className="flex flex-col gap-3 p-5">
         {awards.length === 0 && <p className="mono text-[12px] text-ink-muted">{awardsCopy.labels.empty}</p>}
         {awards.map((award) => (
-          <article key={award.id} className="flex flex-wrap gap-3.5 rounded-xl border border-white/70 bg-white/50 p-3">
-            <div className="relative aspect-video flex-[0_0_132px] self-start overflow-hidden rounded-lg border border-white/70 bg-linear-135 from-[#e6f6ff] to-[#38b6ff]">
+          <article key={award.id} className="flex flex-wrap gap-3.5 rounded-xl border border-edge/70 bg-glass/50 p-3">
+            <div className="relative aspect-video flex-[0_0_132px] self-start overflow-hidden rounded-lg border border-edge/70 bg-linear-135 from-[#e6f6ff] to-[#38b6ff]">
               {award.imageUrl ? (
                 <Image src={award.imageUrl} alt={award.title} fill sizes="132px" className="object-cover" />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-[30px] font-extrabold">
+                <div className="absolute inset-0 flex items-center justify-center text-[30px] font-extrabold text-navy">
                   {award.placeholder}
                 </div>
               )}

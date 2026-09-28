@@ -51,7 +51,7 @@ export function TerminalApp() {
           {line.text}
         </div>
       ))}
-      <div className="flex gap-2 text-sky">
+      <div className="flex gap-2 text-ice">
         <span className="whitespace-nowrap">{prompt}</span>
         <input
           ref={inputRef}
@@ -70,7 +70,7 @@ export function TerminalApp() {
           spellCheck={false}
           autoCapitalize="off"
           aria-label={terminal.inputLabel}
-          className="min-w-0 flex-1 border-none bg-transparent text-paper caret-sky outline-none"
+          className="min-w-0 flex-1 border-none bg-transparent text-cream caret-ice outline-none"
         />
       </div>
     </div>

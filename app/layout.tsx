@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/lib/content";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const sans = Schibsted_Grotesk({
@@ -19,12 +20,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8fd3ff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#8fd3ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#07131e" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.lang} className={`${sans.variable} ${mono.variable} antialiased`}>
+    // data-theme is set by the inline script before paint, so the server markup can't match it.
+    <html lang={site.lang} className={`${sans.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

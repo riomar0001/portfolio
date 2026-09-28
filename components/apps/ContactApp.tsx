@@ -28,7 +28,7 @@ export function ContactApp() {
           <button
             type="button"
             onClick={() => copy(profile.email)}
-            className="cursor-pointer rounded-[10px] border border-white/70 bg-sky px-4 py-2.5 text-[14px] font-semibold shadow-tile"
+            className="cursor-pointer rounded-[10px] border border-edge/70 bg-sky px-4 py-2.5 text-[14px] font-semibold shadow-tile"
           >
             {copied ? contactCopy.labels.copied : contactCopy.labels.copy}
           </button>

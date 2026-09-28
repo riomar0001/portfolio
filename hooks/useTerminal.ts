@@ -5,6 +5,7 @@ import type { useRootSession } from "@/hooks/useRootSession";
 import { terminal } from "@/lib/content";
 import { interpolate } from "@/lib/format";
 import { type TerminalLine, contentSummary, runCommand } from "@/lib/terminal/commands";
+import { currentTheme, readThemePref, setThemePref } from "@/lib/theme";
 import { fetchLogins } from "@/server/actions/monitor";
 import type { AppId } from "@/types/content";
 import type { PortfolioContent } from "@/types/portfolio";
@@ -215,6 +216,17 @@ export function useTerminal({ content, root, onOpen, onAsk }: Options) {
         case "last":
           await printLast();
           break;
+        case "theme": {
+          if (effect.pref) setThemePref(effect.pref);
+          const pref = readThemePref();
+          append([
+            {
+              text: interpolate(terminal.messages.theme, { pref: pref === "system" ? "auto" : pref, theme: currentTheme() }),
+              kind: "dim",
+            },
+          ]);
+          break;
+        }
         case "exit":
           await root.signOut();
           append([{ text: auth.exitRoot, kind: "dim" }]);

@@ -31,7 +31,7 @@ export function ChatApp() {
               key={q}
               type="button"
               onClick={() => ask(q)}
-              className="cursor-pointer rounded-full border border-white/80 bg-white/55 px-[11px] py-[7px] text-[12px] font-semibold text-ink hover:bg-white"
+              className="cursor-pointer rounded-full border border-edge/80 bg-glass/55 px-[11px] py-[7px] text-[12px] font-semibold text-ink hover:bg-glass"
             >
               {q}
             </button>

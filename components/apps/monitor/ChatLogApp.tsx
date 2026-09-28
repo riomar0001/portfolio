@@ -25,7 +25,7 @@ export function ChatLogApp() {
 
   return (
     <div className="flex flex-col">
-      <header className="flex flex-col gap-2 border-b border-white/70 bg-white/30 px-4 py-3">
+      <header className="flex flex-col gap-2 border-b border-edge/70 bg-glass/30 px-4 py-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="mono text-[12px] font-semibold">{interpolate(monitor.chat.session, { id: s.id.slice(0, 8) })}</h3>
           <span className="mono text-[11px] text-ink-muted">
@@ -41,7 +41,7 @@ export function ChatLogApp() {
           ))}
         </dl>
         {s.blocked > 0 && (
-          <span className="mono w-fit rounded-full border border-alert/60 bg-alert/10 px-2 text-[10px]">
+          <span className="mono w-fit rounded-full border border-danger/60 bg-danger/10 px-2 text-[10px]">
             {interpolate(monitor.chat.blocked, { n: String(s.blocked) })}
           </span>
         )}
@@ -63,7 +63,7 @@ function Exchange({ exchange: e, timeZone }: { exchange: ChatExchange; timeZone:
         <span
           className={cn(
             "rounded-full border px-1.5",
-            e.outcome === "answered" ? "border-ink/15 bg-white/70" : "border-alert/60 bg-alert/10 text-ink",
+            e.outcome === "answered" ? "border-ink/15 bg-glass/70" : "border-danger/60 bg-danger/10 text-ink",
           )}
         >
           {monitor.outcomes[e.outcome] ?? e.outcome}
@@ -75,7 +75,7 @@ function Exchange({ exchange: e, timeZone }: { exchange: ChatExchange; timeZone:
         <span className="sr-only">{monitor.chat.visitor}: </span>
         {e.question}
       </p>
-      <p className="max-w-[85%] self-start rounded-[14px_14px_14px_4px] border border-white/80 bg-white/80 px-3 py-2 text-[13px] whitespace-pre-wrap">
+      <p className="max-w-[85%] self-start rounded-[14px_14px_14px_4px] border border-edge/80 bg-glass/80 px-3 py-2 text-[13px] whitespace-pre-wrap">
         <span className="sr-only">{monitor.chat.assistant}: </span>
         {e.reply}
       </p>

@@ -20,7 +20,7 @@ export function TypingIndicator() {
   return (
     <div
       ref={ref}
-      className="flex gap-[5px] self-start rounded-[16px_16px_16px_4px] border border-white/70 bg-white/60 px-3.5 py-[13px]"
+      className="flex gap-[5px] self-start rounded-[16px_16px_16px_4px] border border-edge/70 bg-glass/60 px-3.5 py-[13px]"
     >
       {[0, 1, 2].map((i) => (
         <span key={i} data-tdot="" className="size-[7px] rounded-full bg-azure" />

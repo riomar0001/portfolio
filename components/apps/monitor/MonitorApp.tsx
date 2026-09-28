@@ -23,7 +23,7 @@ export function MonitorApp() {
 
   return (
     <div className="flex flex-col">
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-white/70 bg-white/30 px-4 py-2" role="tablist">
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-edge/70 bg-glass/30 px-4 py-2" role="tablist">
         {tabs.map((t) => (
           <button
             key={t}
@@ -32,8 +32,8 @@ export function MonitorApp() {
             aria-selected={tab === t}
             onClick={() => setTab(t)}
             className={cn(
-              "cursor-pointer rounded-full border border-white/70 px-3 py-1 text-[12px] font-semibold",
-              tab === t ? "bg-ink text-paper" : "bg-white/50",
+              "cursor-pointer rounded-full border border-edge/70 px-3 py-1 text-[12px] font-semibold",
+              tab === t ? "bg-ink text-paper" : "bg-glass/50",
             )}
           >
             {monitor.tabs[t]}
@@ -43,7 +43,7 @@ export function MonitorApp() {
           <button
             type="button"
             onClick={() => setRefreshKey((k) => k + 1)}
-            className="mono ml-auto cursor-pointer rounded-md border border-ink/20 bg-white/70 px-2.5 py-1 text-[11px]"
+            className="mono ml-auto cursor-pointer rounded-md border border-ink/20 bg-glass/70 px-2.5 py-1 text-[11px]"
           >
             {monitor.actions.refresh}
           </button>
@@ -62,7 +62,7 @@ export function MonitorApp() {
 
 function Overview() {
   const { data, loading, error } = useAdminData(fetchOverview);
-  if (error) return <p className="text-[12px] font-semibold text-alert">{error}</p>;
+  if (error) return <p className="text-[12px] font-semibold text-danger">{error}</p>;
   if (loading || !data) return <p className="mono text-[12px] text-ink-muted">{monitor.actions.loading}</p>;
   return <OverviewPanel data={data} />;
 }

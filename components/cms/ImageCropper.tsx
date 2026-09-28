@@ -250,7 +250,7 @@ export function ImageCropper({ ref, src, aspect, fresh }: ImageCropperProps) {
         tabIndex={0}
         onKeyDown={onKeyDown}
         aria-label={cms.cropper.frameLabel}
-        className="relative w-full cursor-grab touch-none overflow-hidden rounded-xl border border-white/80 bg-[repeating-conic-gradient(#dbe9f3_0_25%,#f4f9fc_0_50%)] bg-[length:16px_16px] outline-none select-none focus-visible:ring-2 focus-visible:ring-azure active:cursor-grabbing"
+        className="relative w-full cursor-grab touch-none overflow-hidden rounded-xl border border-edge/80 bg-[repeating-conic-gradient(#dbe9f3_0_25%,#f4f9fc_0_50%)] bg-[length:16px_16px] outline-none select-none focus-visible:ring-2 focus-visible:ring-azure active:cursor-grabbing"
         style={{ aspectRatio: String(aspect), maxWidth: aspect < 1.2 ? 320 : undefined }}
       >
         <img
@@ -266,7 +266,7 @@ export function ImageCropper({ ref, src, aspect, fresh }: ImageCropperProps) {
         {/* Rule of thirds */}
         <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3 opacity-40">
           {Array.from({ length: 9 }, (_, i) => (
-            <div key={i} className="border-[0.5px] border-white/70" />
+            <div key={i} className="border-[0.5px] border-edge/70" />
           ))}
         </div>
         {/* Centre guides, lit while snapped */}
@@ -300,4 +300,4 @@ export function ImageCropper({ ref, src, aspect, fresh }: ImageCropperProps) {
   );
 }
 
-const toolButton = "cursor-pointer rounded-md border border-ink/15 bg-white/80 px-2 py-0.5 hover:bg-white";
+const toolButton = "cursor-pointer rounded-md border border-ink/15 bg-glass/80 px-2 py-0.5 hover:bg-glass";

@@ -17,6 +17,7 @@ export type CommandEffect =
   | { type: "sudo" }
   | { type: "exit" }
   | { type: "passwd" }
+  | { type: "theme"; pref: "light" | "dark" | "system" | null }
   | { type: "last" };
 
 export interface CommandResult {
@@ -130,6 +131,14 @@ export function runCommand(raw: string, { content, isRoot, prompt }: CommandCont
       if (!isRoot) print(interpolate(messages.notRoot, { cmd: name }), "err");
       else return { lines, effect: { type: "exit" } };
       break;
+    case "theme": {
+      const pref = arg === "auto" || arg === "system" ? "system" : arg === "light" || arg === "dark" ? arg : null;
+      if (arg && !pref) {
+        print(messages.themeUsage, "err");
+        break;
+      }
+      return { lines, effect: { type: "theme", pref } };
+    }
     case "clear":
       return { lines: [], effect: { type: "clear" } };
     default:

@@ -15,6 +15,7 @@
     "contact     how to reach me",
     "open <app>  open a window (about, projects, skills, ...)",
     "ask <q>     ask Mau AI",
+    "theme <m>   light, dark or auto",
     "ls          list apps",
     "clear       clear the screen"
   ],
@@ -35,7 +36,9 @@
     "sudo": "Permission denied. Nice try.",
     "notFound": "command not found: {cmd}. Type 'help'.",
     "notRoot": "{cmd}: permission denied. Try 'sudo su'.",
-    "empty": "(none yet)"
+    "empty": "(none yet)",
+    "theme": "theme: {pref} ({theme})",
+    "themeUsage": "usage: theme [light|dark|auto]"
   },
   "auth": {
     "emailPrompt": "login:",

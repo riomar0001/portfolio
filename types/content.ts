@@ -32,6 +32,7 @@ export interface SiteContent {
   brand: { name: string; glyph: string };
   mobileBreakpoint: number;
   windowControls: { close: string; minimize: string };
+  themeToggle: { toDark: string; toLight: string };
   menubar: {
     links: { label: string; app: AppId }[];
     status: string;
@@ -113,6 +114,8 @@ export interface TerminalContent {
     notFound: string;
     notRoot: string;
     empty: string;
+    theme: string;
+    themeUsage: string;
   };
   auth: {
     emailPrompt: string;
