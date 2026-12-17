@@ -24,7 +24,7 @@ export function MobileHome() {
         <div
           ref={cardRef}
           data-widget=""
-          className="relative flex items-center justify-between gap-3 rounded-2xl border border-edge/70 bg-glass/(--glass-tint) px-4 py-3.5 shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
+          className="relative flex items-center justify-between gap-3 rounded-2xl border border-edge/70 bg-glass/(--glass-tint) px-4 py-3.5 shadow-tile backdrop-blur-[18px] backdrop-saturate-160 glass-rim"
         >
           <div>
             <div className="text-[20px] leading-[1.05] font-extrabold tracking-[-.02em]">{profile.name}</div>

@@ -22,10 +22,12 @@ export function GlassProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     root.style.setProperty("--glass-tint", `${settings.tint}%`);
+    root.style.setProperty("--glass-highlight", String(settings.highlight / 100));
     return () => {
       root.style.removeProperty("--glass-tint");
+      root.style.removeProperty("--glass-highlight");
     };
-  }, [settings.tint]);
+  }, [settings.tint, settings.highlight]);
 
   const value = useMemo(() => ({ settings, saved, preview: setDraft }), [settings, saved]);
   return <GlassContext value={value}>{children}</GlassContext>;

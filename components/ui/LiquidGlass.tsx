@@ -18,16 +18,22 @@ type Size = { w: number; h: number };
 
 type UserAgentData = { brands: { brand: string }[] };
 
-/** Only Chromium renders SVG filters inside backdrop-filter; other engines parse url() and show nothing. */
+/** Chrome, Edge, Opera, Samsung Internet… but not iOS browsers, which all run WebKit underneath. */
+export function isChromiumUserAgent(ua: string): boolean {
+  return /\bChrome\/\d+/.test(ua) && !/\b(CriOS|EdgiOS|FxiOS)\//.test(ua);
+}
+
+/** Only Chromium renders SVG filters inside backdrop-filter; WebKit and Gecko parse url() and show nothing. */
 function canRefract(): boolean {
-  const ua = (navigator as Navigator & { userAgentData?: UserAgentData }).userAgentData;
-  if (!ua?.brands.some((b) => b.brand === "Chromium")) return false;
-  return !window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
+  const data = (navigator as Navigator & { userAgentData?: UserAgentData }).userAgentData;
+  // userAgentData only exists in secure contexts, so a phone opening the dev server over LAN http falls back to the UA string.
+  const chromium = data ? data.brands.some((b) => b.brand === "Chromium") : isChromiumUserAgent(navigator.userAgent);
+  return chromium && !window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
 }
 
 /**
  * Swaps the target's backdrop blur for a refracting glass filter in Chromium.
- * Elsewhere it renders nothing and the target keeps its own backdrop-blur classes.
+ * Elsewhere it renders nothing and the target keeps its own backdrop-blur classes and CSS rim (`glass-rim`).
  */
 export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thickness = 26, blur: baseBlur = 6 }: Props) {
   const id = `liquid-glass-${useId().replace(/[^\w-]/g, "")}`;
@@ -58,8 +64,10 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
     const el = targetRef.current;
     if (!active || !el) return;
     el.style.backdropFilter = `blur(${blur}px) url(#${id})`;
+    el.dataset.refracting = "";
     return () => {
       el.style.backdropFilter = "";
+      delete el.dataset.refracting;
     };
   }, [active, targetRef, blur, id]);
 

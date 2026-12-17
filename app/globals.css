@@ -29,6 +29,7 @@
   --shadow-color-strong: rgba(14, 70, 120, 0.28);
   --highlight: rgba(255, 255, 255, 0.6);
   --glass-tint: 45%; /* glass panel fill opacity; System Monitor → Appearance overrides it */
+  --glass-highlight: 0.55; /* rim highlight opacity, same source */
 }
 
 :root[data-theme="dark"] {
@@ -111,6 +112,39 @@
   background: var(--shard);
   box-shadow: 0 20px 50px var(--shadow-color);
   border-radius: 28% 72% 60% 40% / 45% 35% 65% 55%;
+}
+
+/*
+ * Hairline rim highlight for browsers without SVG refraction (Safari, Firefox, every iOS browser).
+ * A 1px gradient ring just inside the border, brightest top-left and bottom-right like the
+ * refraction filter's rim. LiquidGlass sets data-refracting when its filter draws the rim instead.
+ */
+@utility glass-rim {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / var(--glass-highlight)) 0%,
+      rgb(255 255 255 / calc(var(--glass-highlight) * 0.2)) 30% 70%,
+      rgb(255 255 255 / calc(var(--glass-highlight) * 0.8)) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  &[data-refracting]::after {
+    display: none;
+  }
 }
 
 @layer base {

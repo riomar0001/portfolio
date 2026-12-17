@@ -51,6 +51,7 @@ export function Window({ config, children }: { config: WindowConfig; children: R
       className={cn(
         "absolute flex max-h-(--win-max-h) w-(--win-w) flex-col overflow-hidden rounded-[18px] border border-edge/70 shadow-window backdrop-blur-[24px] backdrop-saturate-160",
         frameStyles[config.variant],
+        config.variant !== "dark" && "glass-rim",
       )}
     >
       <TitleBar
