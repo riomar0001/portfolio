@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useDockMagnify } from "@/hooks/useDockMagnify";
 import { useCms } from "@/context/CmsContext";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 import { visibleApps } from "@/lib/content";
 import { DockItem } from "./DockItem";
 
@@ -21,6 +22,7 @@ export function Dock() {
       {visibleApps(isRoot).map((app) => (
         <DockItem key={app.id} app={app} />
       ))}
+      <LiquidGlass targetRef={dockRef} radius={18} blur={3} />
     </nav>
   );
 }

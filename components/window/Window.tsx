@@ -7,6 +7,7 @@ import { CurrentWindowContext } from "@/context/CurrentWindowContext";
 import { useWindowManager } from "@/context/WindowManagerContext";
 import { useWindowFrame } from "@/hooks/useWindowFrame";
 import { useWindowResize } from "@/hooks/useWindowResize";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 import { cn } from "@/lib/cn";
 import type { WindowConfig, WindowVariant } from "@/types/content";
 import { ResizeHandles } from "./ResizeHandles";
@@ -68,6 +69,7 @@ export function Window({ config, children }: { config: WindowConfig; children: R
         </div>
       </CurrentWindowContext>
       {config.resizable && <ResizeHandles onResizeStart={startResize} />}
+      {config.variant !== "dark" &&<LiquidGlass targetRef={frameRef} radius={18} blur={10} />}
     </section>
   );
 }

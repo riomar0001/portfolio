@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 import { useClock } from "@/hooks/useClock";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { useCms } from "@/context/CmsContext";
@@ -12,6 +14,7 @@ export function MobileHome() {
   const { profile } = usePortfolio();
   const { isRoot } = useCms();
   const clock = useClock(profile.timeZone);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   return (
     <>
@@ -19,8 +22,9 @@ export function MobileHome() {
 
       <div className="absolute inset-x-0 top-0 z-5 flex flex-col gap-[18px] p-3.5">
         <div
+          ref={cardRef}
           data-widget=""
-          className="flex items-center justify-between gap-3 rounded-2xl border border-edge/70 bg-glass/42 px-4 py-3.5 shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
+          className="relative flex items-center justify-between gap-3 rounded-2xl border border-edge/70 bg-glass/42 px-4 py-3.5 shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
         >
           <div>
             <div className="text-[20px] leading-[1.05] font-extrabold tracking-[-.02em]">{profile.name}</div>
@@ -29,6 +33,7 @@ export function MobileHome() {
             </div>
           </div>
           <div className="text-[30px] leading-none font-extrabold tracking-[-.04em] tabular-nums">{clock.big}</div>
+          <LiquidGlass targetRef={cardRef} radius={16} bezel={18} />
         </div>
 
         <nav className="grid grid-cols-4 gap-x-1.5 gap-y-3.5">

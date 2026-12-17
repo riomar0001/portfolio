@@ -5,6 +5,7 @@ import { useWindowManager } from "@/context/WindowManagerContext";
 import { useClock } from "@/hooks/useClock";
 import { useTheme } from "@/hooks/useTheme";
 import { usePortfolio } from "@/context/PortfolioContext";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 import { site } from "@/lib/content";
 import { gsap, useGSAP } from "@/lib/gsap";
 
@@ -13,6 +14,7 @@ export function MenuBar() {
   const { profile } = usePortfolio();
   const clock = useClock(profile.timeZone);
   const pulseRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLElement>(null);
   const { theme, toggle } = useTheme();
   const themeLabel = theme === "dark" ? site.themeToggle.toLight : site.themeToggle.toDark;
 
@@ -22,6 +24,7 @@ export function MenuBar() {
 
   return (
     <header
+      ref={barRef}
       data-menubar=""
       className="mono absolute inset-x-0 top-0 z-150 flex h-[34px] items-center justify-between gap-4 border-b border-edge/70 bg-glass/50 px-3.5 text-[12px] backdrop-blur-[18px] backdrop-saturate-160"
     >
@@ -60,6 +63,7 @@ export function MenuBar() {
         </button>
         <span>{clock.menu}</span>
       </div>
+      <LiquidGlass targetRef={barRef} radius={0} bezel={12} thickness={14} blur={6} />
     </header>
   );
 }
