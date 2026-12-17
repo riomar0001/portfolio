@@ -20,8 +20,11 @@ const LIGHT = { x: -Math.SQRT1_2, y: -Math.SQRT1_2 };
 const RIM_CENTER_PX = 1.5;
 const RIM_HALF_WIDTH_PX = 1.25;
 
-/** softness: fraction of the bezel (0–1) over which the shift eases in from zero at the outer edge. */
-export type GlassSpec = { radius: number; bezel: number; thickness: number; softness: number };
+/**
+ * softness: fraction of the bezel (0–1) over which the shift eases in from zero at the outer edge.
+ * rounding: corner contour growth from cornerRounding().
+ */
+export type GlassSpec = { radius: number; bezel: number; thickness: number; softness: number; rounding: number };
 
 export type GlassTiles = {
   /** Side of each corner tile and thickness of each edge strip, in px. */
@@ -71,16 +74,61 @@ export function softnessGain(spec: GlassSpec): number {
   return peakShift({ ...spec, softness: 0 }) / peakShift(spec);
 }
 
-/** Inner distance to the edge and outward normal near a corner, in that corner's frame (x, y = distance from its two sides). */
-function cornerSample(x: number, y: number, radius: number): Sample {
-  const qx = radius - x;
-  const qy = radius - y;
-  if (qx > 0 && qy > 0) {
-    const len = Math.hypot(qx, qy);
-    if (len === 0) return { d: radius, nx: 0, ny: 0 };
-    return { d: radius - len, nx: -qx / len, ny: -qy / len };
+/** Below this the solver in cornerSample loses its d² term (it vanishes at 2 − √2 − 1 ≈ −0.586). */
+const MIN_ROUNDING = -0.55;
+
+/**
+ * How fast the inner contours' corner radius changes with depth: the roundest whose corner tile still fits in
+ * half the panel (at most 1), never shrinking that radius to zero within the bezel. −1 is a true distance field,
+ * used only where nothing rounder fits.
+ */
+export function cornerRounding(half: number, radius: number, bezel: number): number {
+  const room = (half - radius) / bezel - 1;
+  const least = Math.max(MIN_ROUNDING, -radius / bezel);
+  if (!(room >= least)) return -1;
+  // Eighth steps, so resizing a panel rarely repaints its tiles.
+  return Math.min(1, Math.max(least, Math.floor(room * 8) / 8));
+}
+
+/** Corner tile side: how far from each side the corner contours stay curved. */
+export function cornerExtent(radius: number, bezel: number, rounding: number): number {
+  return rounding === -1 ? Math.max(radius, bezel) : radius + (1 + rounding) * bezel;
+}
+
+/**
+ * Inner depth and outward normal near a corner, in that corner's frame (x, y = distance from its two sides).
+ * The contour at depth d is the panel inset by d with corner radius radius + rounding · d. In a true distance
+ * field (rounding −1) that radius reaches zero once d passes the panel's own, creasing the rim along the
+ * diagonal into a visible wedge; with rounding ≥ 0 every contour stays round, so the bend turns smoothly.
+ */
+export function cornerSample(x: number, y: number, radius: number, rounding: number): Sample {
+  if (rounding === -1) {
+    const qx = radius - x;
+    const qy = radius - y;
+    if (qx > 0 && qy > 0) {
+      const len = Math.hypot(qx, qy);
+      if (len === 0) return { d: radius, nx: 0, ny: 0 };
+      return { d: radius - len, nx: -qx / len, ny: -qy / len };
+    }
+    return qx > qy ? { d: x, nx: -1, ny: 0 } : { d: y, nx: 0, ny: -1 };
   }
-  return qx > qy ? { d: x, nx: -1, ny: 0 } : { d: y, nx: 0, ny: -1 };
+  const k = 1 + rounding;
+  const nearest = Math.min(x, y);
+  if (Math.max(x, y) >= radius + k * nearest) return x <= y ? { d: x, nx: -1, ny: 0 } : { d: y, nx: 0, ny: -1 };
+  // On the arc of contour d: centre radius + k·d from both sides, radius radius + rounding·d. Solve for d.
+  const ax = radius - x;
+  const ay = radius - y;
+  const a = 2 * k * k - rounding * rounding;
+  const b = 2 * k * (ax + ay) - 2 * radius * rounding;
+  const c = ax * ax + ay * ay - radius * radius;
+  const disc = b * b - 4 * a * c;
+  // No real root only happens outside the panel, past its rounded corner.
+  if (disc < 0) return { d: -1, nx: 0, ny: 0 };
+  const d = (-b + Math.sqrt(disc)) / (2 * a);
+  const centre = radius + k * d;
+  const len = Math.hypot(x - centre, y - centre);
+  if (len === 0) return { d, nx: 0, ny: 0 };
+  return { d, nx: (x - centre) / len, ny: (y - centre) / len };
 }
 
 function paintTile(width: number, height: number, sample: (x: number, y: number) => Sample, spec: GlassSpec, maxShift: number) {
@@ -120,23 +168,24 @@ function toDataUrl(data: Uint8ClampedArray<ArrayBuffer>, width: number, height: 
 const cache = new Map<string, GlassTiles>();
 
 export function glassTiles(spec: GlassSpec): GlassTiles {
-  if (!(spec.bezel > 0 && spec.radius >= 0 && spec.thickness > 0 && spec.softness >= 0 && spec.softness <= 1)) {
+  const validRounding = spec.rounding === -1 || (spec.rounding >= MIN_ROUNDING && spec.rounding <= 1);
+  if (!(spec.bezel > 0 && spec.radius >= 0 && spec.thickness > 0 && spec.softness >= 0 && spec.softness <= 1 && validRounding)) {
     throw new RangeError(`liquidGlass: invalid spec ${JSON.stringify(spec)}`);
   }
-  const key = `${spec.radius}:${spec.bezel}:${spec.thickness}:${spec.softness}`;
+  const key = `${spec.radius}:${spec.bezel}:${spec.thickness}:${spec.softness}:${spec.rounding}`;
   const hit = cache.get(key);
   if (hit) return hit;
 
   const maxShift = peakShift(spec);
 
-  const size = Math.ceil(Math.max(spec.radius, spec.bezel));
+  const size = Math.ceil(cornerExtent(spec.radius, spec.bezel, spec.rounding));
   const far = Number.MAX_SAFE_INTEGER;
   const corner = (flipX: boolean, flipY: boolean) =>
     paintTile(
       size,
       size,
       (x, y) => {
-        const s = cornerSample(flipX ? size - x : x, flipY ? size - y : y, spec.radius);
+        const s = cornerSample(flipX ? size - x : x, flipY ? size - y : y, spec.radius, spec.rounding);
         return { d: s.d, nx: flipX ? -s.nx : s.nx, ny: flipY ? -s.ny : s.ny };
       },
       spec,
@@ -148,7 +197,7 @@ export function glassTiles(spec: GlassSpec): GlassTiles {
       w,
       h,
       (x, y) => {
-        const s = horizontal ? cornerSample(far, flip ? size - y : y, 0) : cornerSample(flip ? size - x : x, far, 0);
+        const s = horizontal ? cornerSample(far, flip ? size - y : y, 0, -1) : cornerSample(flip ? size - x : x, far, 0, -1);
         return { d: s.d, nx: flip ? -s.nx : s.nx, ny: flip ? -s.ny : s.ny };
       },
       spec,

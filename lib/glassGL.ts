@@ -10,7 +10,7 @@
  * panel and copies the result into that panel's own 2D canvas.
  */
 
-import { softnessGain } from "@/lib/liquidGlass";
+import { cornerRounding, softnessGain } from "@/lib/liquidGlass";
 
 const MAX_DPR = 2;
 const MAX_OCCLUDERS = 8;
@@ -86,11 +86,36 @@ uniform float uBezel;
 uniform float uThickness;
 uniform float uSoftness;
 uniform float uGain;
+uniform float uRounding;
 uniform float uRefraction;
 uniform float uSaturation;
 uniform vec4 uTint;
 uniform vec4 uOccluders[${MAX_OCCLUDERS}];
 uniform int uOccluderCount;
+
+// Port of cornerSample in liquidGlass.ts: (depth, outward normal) in the corner frame f = distance from both sides.
+vec3 cornerSample(vec2 f) {
+  if (uRounding < -0.99) {
+    vec2 q = uRadius - f;
+    if (q.x > 0.0 && q.y > 0.0) {
+      float len = length(q);
+      return len == 0.0 ? vec3(uRadius, 0.0, 0.0) : vec3(uRadius - len, -q / len);
+    }
+    return q.x > q.y ? vec3(f.x, -1.0, 0.0) : vec3(f.y, 0.0, -1.0);
+  }
+  float k = 1.0 + uRounding;
+  if (max(f.x, f.y) >= uRadius + k * min(f.x, f.y)) return f.x <= f.y ? vec3(f.x, -1.0, 0.0) : vec3(f.y, 0.0, -1.0);
+  vec2 ab = uRadius - f;
+  float a = 2.0 * k * k - uRounding * uRounding;
+  float b = 2.0 * k * (ab.x + ab.y) - 2.0 * uRadius * uRounding;
+  float c = dot(ab, ab) - uRadius * uRadius;
+  float disc = b * b - 4.0 * a * c;
+  if (disc < 0.0) return vec3(-1.0, 0.0, 0.0);
+  float d = (-b + sqrt(disc)) / (2.0 * a);
+  vec2 v = f - (uRadius + k * d);
+  float len = length(v);
+  return len == 0.0 ? vec3(d, 0.0, 0.0) : vec3(d, v / len);
+}
 
 float squircle(float t) { return pow(1.0 - pow(1.0 - t, 4.0), 0.25); }
 
@@ -113,8 +138,8 @@ void main() {
   vec2 pos = vec2(gl_FragCoord.x, uBufferHeight - gl_FragCoord.y) / uDpr;
   vec2 hs = uSize * 0.5;
   vec2 p = pos - hs;
-  vec2 q = abs(p) - (hs - uRadius);
-  float d = -(length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius);
+  vec3 field = cornerSample(hs - abs(p));
+  float d = field.x;
   if (d < 0.0 || d >= uBezel) discard;
 
   vec2 screen = uOrigin + pos * uScale;
@@ -124,8 +149,8 @@ void main() {
     if (screen.x >= r.x && screen.y >= r.y && screen.x <= r.x + r.z && screen.y <= r.y + r.w) discard;
   }
 
-  vec2 s = sign(p);
-  vec2 n = (q.x > 0.0 && q.y > 0.0) ? normalize(q) * s : (q.x > q.y ? vec2(s.x, 0.0) : vec2(0.0, s.y));
+  // The frame's normal points toward its corner; flip it per quadrant into an outward screen direction.
+  vec2 n = -field.yz * sign(p);
   float t = d / uBezel;
   float ease = uSoftness > 0.0 ? smoothstep(0.0, uSoftness, t) : 1.0;
   float shift = min(refractionShift(t) * ease * uGain * uRefraction, min(uSize.x, uSize.y) * 0.5);
@@ -380,12 +405,15 @@ function renderPanel(r: Renderer, panel: Panel, orbOffset: [number, number], lay
   gl.uniform1f(uniform("uScale"), rect.width / cw);
   gl.uniform1f(uniform("uDpr"), dpr);
   gl.uniform1f(uniform("uBufferHeight"), ph);
-  gl.uniform1f(uniform("uRadius"), Math.min(half, Math.max(0, options.radius - host.clientLeft)));
   const bezel = Math.max(1, Math.min(half, options.bezel));
+  const radius = Math.min(half, Math.max(0, options.radius - host.clientLeft));
+  const rounding = cornerRounding(half, radius, bezel);
+  gl.uniform1f(uniform("uRadius"), radius);
   gl.uniform1f(uniform("uBezel"), bezel);
+  gl.uniform1f(uniform("uRounding"), rounding);
   gl.uniform1f(uniform("uThickness"), options.thickness);
   gl.uniform1f(uniform("uSoftness"), options.softness);
-  gl.uniform1f(uniform("uGain"), softnessGain({ radius: options.radius, bezel, thickness: options.thickness, softness: options.softness }));
+  gl.uniform1f(uniform("uGain"), softnessGain({ radius, bezel, thickness: options.thickness, softness: options.softness, rounding }));
   gl.uniform1f(uniform("uRefraction"), options.refraction);
   gl.uniform1f(uniform("uSaturation"), options.saturation);
   gl.uniform4f(uniform("uTint"), ...panel.tint);

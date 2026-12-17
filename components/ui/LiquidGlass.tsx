@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type RefObject } from "react";
 import { useGlass } from "@/context/GlassContext";
 import { attachGlassGL, type GlassGLHandle } from "@/lib/glassGL";
-import { glassTiles } from "@/lib/liquidGlass";
+import { cornerRounding, glassTiles } from "@/lib/liquidGlass";
 
 type Props = {
   targetRef: RefObject<HTMLElement | null>;
@@ -107,9 +107,10 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
   const half = size ? Math.floor(Math.min(size.w, size.h) / 2) : 0;
   const fitRadius = Math.min(radius, half);
   const fitBezel = Math.min(bezel, half);
+  const rounding = fitBezel > 0 ? cornerRounding(half, fitRadius, fitBezel) : -1;
   const tiles = useMemo(
-    () => (fitBezel > 0 ? glassTiles({ radius: fitRadius, bezel: fitBezel, thickness, softness }) : null),
-    [fitRadius, fitBezel, thickness, softness],
+    () => (fitBezel > 0 ? glassTiles({ radius: fitRadius, bezel: fitBezel, thickness, softness, rounding }) : null),
+    [fitRadius, fitBezel, thickness, softness, rounding],
   );
   if (!size || !tiles) return null;
 
