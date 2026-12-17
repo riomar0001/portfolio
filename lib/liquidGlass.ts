@@ -4,8 +4,8 @@
  *
  * A rounded-rect glass slab is modelled with a convex-squircle bezel. Each
  * pixel in the bezel refracts a straight-down ray (Snell's law, n = 1.5) and
- * stores where it lands as a vector in R/G (128 = no shift). B carries a rim
- * highlight. The map is cut into 9-slice tiles (4 corners + 4 stretchable
+ * stores where it lands as a vector in R/G (128 = no shift). B carries a
+ * hairline rim highlight. The map is cut into 9-slice tiles (4 corners + 4 stretchable
  * edges) so a panel can resize without repainting anything.
  */
 
@@ -13,6 +13,12 @@ const GLASS_IOR = 1.5;
 const EDGE_TILE_LENGTH = 8;
 const NEUTRAL = [128, 128, 0, 255] as const;
 const LIGHT = { x: -Math.SQRT1_2, y: -Math.SQRT1_2 };
+/**
+ * The rim highlight is a hairline in px, independent of bezel width, like light catching a glass edge.
+ * It sits just inside the panels' 1px CSS border, which is painted over the backdrop and would hide it.
+ */
+const RIM_CENTER_PX = 1.5;
+const RIM_HALF_WIDTH_PX = 1.25;
 
 export type GlassSpec = { radius: number; bezel: number; thickness: number };
 
@@ -65,7 +71,7 @@ function paintTile(width: number, height: number, sample: (x: number, y: number)
       const t = d / spec.bezel;
       const m = refractionShift(t, spec.bezel, spec.thickness) / maxShift;
       const facing = Math.abs(nx * LIGHT.x + ny * LIGHT.y);
-      const rim = Math.pow(1 - t, 3) * (0.25 + 0.75 * facing * facing);
+      const rim = Math.max(0, 1 - Math.abs(d - RIM_CENTER_PX) / RIM_HALF_WIDTH_PX) * (0.2 + 0.8 * facing * facing);
       // The shift points inward: a convex rim samples the backdrop from deeper inside the panel.
       data[o] = 128 - nx * m * 127;
       data[o + 1] = 128 - ny * m * 127;
