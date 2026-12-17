@@ -12,6 +12,7 @@ export function Wallpaper() {
     <>
       <div
         ref={orbRef}
+        data-orb=""
         className="bg-orb absolute -right-[12vw] -bottom-[22vw] size-[58vw] min-h-[420px] min-w-[420px] rounded-full border border-edge/60"
       />
       <div

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState, type RefObject } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type RefObject } from "react";
 import { useGlass } from "@/context/GlassContext";
+import { attachGlassGL, type GlassGLHandle } from "@/lib/glassGL";
 import { glassTiles } from "@/lib/liquidGlass";
 
 type Props = {
@@ -23,21 +24,32 @@ export function isChromiumUserAgent(ua: string): boolean {
   return /\bChrome\/\d+/.test(ua) && !/\b(CriOS|EdgiOS|FxiOS)\//.test(ua);
 }
 
-/** Only Chromium renders SVG filters inside backdrop-filter; WebKit and Gecko parse url() and show nothing. */
-function canRefract(): boolean {
+/**
+ * "svg": Chromium renders SVG filters inside backdrop-filter, so the real backdrop bends.
+ * "webgl": WebKit and Gecko parse url() there and show nothing, so a WebGL copy of the wallpaper bends instead.
+ * Append ?glass=webgl to the URL to force the WebGL path in Chromium for testing.
+ */
+type Mode = "svg" | "webgl" | "none";
+
+function refractionMode(): Mode {
+  if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return "none";
+  if (new URLSearchParams(window.location.search).get("glass") === "webgl") return "webgl";
   const data = (navigator as Navigator & { userAgentData?: UserAgentData }).userAgentData;
   // userAgentData only exists in secure contexts, so a phone opening the dev server over LAN http falls back to the UA string.
   const chromium = data ? data.brands.some((b) => b.brand === "Chromium") : isChromiumUserAgent(navigator.userAgent);
-  return chromium && !window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
+  return chromium ? "svg" : "webgl";
 }
 
 /**
- * Swaps the target's backdrop blur for a refracting glass filter in Chromium.
- * Elsewhere it renders nothing and the target keeps its own backdrop-blur classes and CSS rim (`glass-rim`).
+ * Adds refracting glass to the target: an SVG backdrop filter in Chromium, a WebGL rim elsewhere.
+ * Where neither works the target keeps its own backdrop-blur classes and CSS rim (`glass-rim`).
  */
 export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thickness = 26, blur: baseBlur = 6 }: Props) {
   const id = `liquid-glass-${useId().replace(/[^\w-]/g, "")}`;
   const { settings } = useGlass();
+  // Session renders client-only, so the mode is known on first render.
+  const [mode] = useState(refractionMode);
+  const glRef = useRef<GlassGLHandle | null>(null);
   const [size, setSize] = useState<Size | null>(null);
   const active = size !== null;
   const bezel = Math.max(1, Math.round((baseBezel * settings.bezel) / 100));
@@ -45,7 +57,7 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
 
   useEffect(() => {
     const el = targetRef.current;
-    if (!el || !settings.enabled || !canRefract()) return;
+    if (!el || !settings.enabled || mode !== "svg") return;
     const observer = new ResizeObserver(([entry]) => {
       const box = entry?.borderBoxSize[0];
       if (!box) return;
@@ -58,7 +70,27 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
       observer.disconnect();
       setSize(null);
     };
-  }, [targetRef, settings.enabled]);
+  }, [targetRef, settings.enabled, mode]);
+
+  const refraction = settings.refraction / 100;
+  const saturation = settings.saturation / 100;
+
+  useEffect(() => {
+    const el = targetRef.current;
+    if (!el || !settings.enabled || mode !== "webgl") return;
+    const handle = attachGlassGL(el, { radius, bezel, thickness, refraction, saturation, blur });
+    glRef.current = handle;
+    return () => {
+      handle?.destroy();
+      glRef.current = null;
+    };
+    // Options change in place through update() below; only these rebuild the WebGL rim.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [targetRef, settings.enabled, mode]);
+
+  useEffect(() => {
+    glRef.current?.update({ radius, bezel, thickness, refraction, saturation, blur });
+  }, [radius, bezel, thickness, refraction, saturation, blur]);
 
   useEffect(() => {
     const el = targetRef.current;
@@ -111,7 +143,7 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
           ))}
         </feMerge>
         <feDisplacementMap in="SourceGraphic" in2="map" scale={scale} xChannelSelector="R" yChannelSelector="G" result="refracted" />
-        <feColorMatrix in="refracted" type="saturate" values={String(settings.saturation / 100)} result="tinted" />
+        <feColorMatrix in="refracted" type="saturate" values={String(saturation)} result="tinted" />
         <feColorMatrix in="map" type="matrix" values={`0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 ${settings.highlight / 100} 0 0`} result="rim" />
         <feComposite in="rim" in2="tinted" operator="over" />
       </filter>
