@@ -4,7 +4,7 @@ import { z } from "zod";
 export const glassRanges = {
   tint: { min: 0, max: 100, step: 1 },
   refraction: { min: 0, max: 600, step: 5 },
-  bezel: { min: 25, max: 200, step: 5 },
+  bezel: { min: 25, max: 500, step: 5 },
   blur: { min: 0, max: 300, step: 5 },
   saturation: { min: 100, max: 250, step: 5 },
   highlight: { min: 0, max: 100, step: 1 },
