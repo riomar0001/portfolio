@@ -82,6 +82,8 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
 
   const { w, h } = size;
   const c = tiles.size;
+  // A shift past half the panel samples outside its backdrop and smears the edges, so cap it there.
+  const scale = Math.min((tiles.scale * settings.refraction) / 100, 2 * half);
   const midW = Math.max(0, w - 2 * c);
   const midH = Math.max(0, h - 2 * c);
   const slices = [
@@ -108,7 +110,7 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
             <feMergeNode key={s.key} in={s.key} />
           ))}
         </feMerge>
-        <feDisplacementMap in="SourceGraphic" in2="map" scale={(tiles.scale * settings.refraction) / 100} xChannelSelector="R" yChannelSelector="G" result="refracted" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale={scale} xChannelSelector="R" yChannelSelector="G" result="refracted" />
         <feColorMatrix in="refracted" type="saturate" values={String(settings.saturation / 100)} result="tinted" />
         <feColorMatrix in="map" type="matrix" values={`0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 ${settings.highlight / 100} 0 0`} result="rim" />
         <feComposite in="rim" in2="tinted" operator="over" />

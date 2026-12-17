@@ -3,7 +3,7 @@ import { z } from "zod";
 /** Slider bounds for each numeric glass setting. Percentages scale each surface's own design values, except tint, saturation and highlight. */
 export const glassRanges = {
   tint: { min: 0, max: 100, step: 1 },
-  refraction: { min: 0, max: 300, step: 5 },
+  refraction: { min: 0, max: 600, step: 5 },
   bezel: { min: 25, max: 200, step: 5 },
   blur: { min: 0, max: 300, step: 5 },
   saturation: { min: 100, max: 250, step: 5 },
