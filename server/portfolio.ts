@@ -52,7 +52,7 @@ async function loadPortfolio(): Promise<PortfolioContent> {
  * Portfolio content, cached across requests and invalidated by CMS writes.
  * Bump the key version when the payload shape changes so older cache entries are never reused.
  */
-export const getPortfolio = unstable_cache(loadPortfolio, ["portfolio-content", "v3"], {
+export const getPortfolio = unstable_cache(loadPortfolio, ["portfolio-content", "v4"], {
   tags: [PORTFOLIO_TAG],
   revalidate: 3600,
 });

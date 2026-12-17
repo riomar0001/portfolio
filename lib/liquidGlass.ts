@@ -20,7 +20,8 @@ const LIGHT = { x: -Math.SQRT1_2, y: -Math.SQRT1_2 };
 const RIM_CENTER_PX = 1.5;
 const RIM_HALF_WIDTH_PX = 1.25;
 
-export type GlassSpec = { radius: number; bezel: number; thickness: number };
+/** softness: fraction of the bezel (0–1) over which the shift eases in from zero at the outer edge. */
+export type GlassSpec = { radius: number; bezel: number; thickness: number; softness: number };
 
 export type GlassTiles = {
   /** Side of each corner tile and thickness of each edge strip, in px. */
@@ -46,6 +47,30 @@ function refractionShift(t: number, bezel: number, thickness: number): number {
   return squircle(t) * thickness * Math.tan(incidence - refracted);
 }
 
+/**
+ * The physical shift peaks in the outermost pixel or two, while the backdrop just outside is unshifted, so the
+ * bend reads as a hard seam however wide the bezel is. Easing it in from zero spreads it into a smooth bulge.
+ */
+export function edgeEase(t: number, softness: number): number {
+  if (softness <= 0) return 1;
+  const x = Math.min(1, t / softness);
+  return x * x * (3 - 2 * x);
+}
+
+const shiftAt = (t: number, spec: GlassSpec) => refractionShift(t, spec.bezel, spec.thickness) * edgeEase(t, spec.softness);
+
+function peakShift(spec: GlassSpec): number {
+  let max = 0;
+  for (let k = 0; k <= 127; k++) max = Math.max(max, shiftAt(k / 127, spec));
+  if (!(max > 0)) throw new RangeError(`liquidGlass: spec produces no refraction ${JSON.stringify(spec)}`);
+  return max;
+}
+
+/** Factor that brings the eased profile's peak back up to the sharp one's, so softness changes the shape, not the strength. */
+export function softnessGain(spec: GlassSpec): number {
+  return peakShift({ ...spec, softness: 0 }) / peakShift(spec);
+}
+
 /** Inner distance to the edge and outward normal near a corner, in that corner's frame (x, y = distance from its two sides). */
 function cornerSample(x: number, y: number, radius: number): Sample {
   const qx = radius - x;
@@ -69,7 +94,7 @@ function paintTile(width: number, height: number, sample: (x: number, y: number)
         continue;
       }
       const t = d / spec.bezel;
-      const m = refractionShift(t, spec.bezel, spec.thickness) / maxShift;
+      const m = shiftAt(t, spec) / maxShift;
       const facing = Math.abs(nx * LIGHT.x + ny * LIGHT.y);
       const rim = Math.max(0, 1 - Math.abs(d - RIM_CENTER_PX) / RIM_HALF_WIDTH_PX) * (0.2 + 0.8 * facing * facing);
       // The shift points inward: a convex rim samples the backdrop from deeper inside the panel.
@@ -95,16 +120,14 @@ function toDataUrl(data: Uint8ClampedArray<ArrayBuffer>, width: number, height: 
 const cache = new Map<string, GlassTiles>();
 
 export function glassTiles(spec: GlassSpec): GlassTiles {
-  if (!(spec.bezel > 0 && spec.radius >= 0 && spec.thickness > 0)) {
+  if (!(spec.bezel > 0 && spec.radius >= 0 && spec.thickness > 0 && spec.softness >= 0 && spec.softness <= 1)) {
     throw new RangeError(`liquidGlass: invalid spec ${JSON.stringify(spec)}`);
   }
-  const key = `${spec.radius}:${spec.bezel}:${spec.thickness}`;
+  const key = `${spec.radius}:${spec.bezel}:${spec.thickness}:${spec.softness}`;
   const hit = cache.get(key);
   if (hit) return hit;
 
-  let maxShift = 0;
-  for (let k = 0; k <= 127; k++) maxShift = Math.max(maxShift, refractionShift(k / 127, spec.bezel, spec.thickness));
-  if (!(maxShift > 0)) throw new RangeError("liquidGlass: spec produces no refraction");
+  const maxShift = peakShift(spec);
 
   const size = Math.ceil(Math.max(spec.radius, spec.bezel));
   const far = Number.MAX_SAFE_INTEGER;
@@ -136,8 +159,8 @@ export function glassTiles(spec: GlassSpec): GlassTiles {
 
   const tiles: GlassTiles = {
     size,
-    // feDisplacementMap shifts by scale * (channel - 0.5), so a channel of 255 must reach maxShift.
-    scale: 2 * maxShift,
+    // feDisplacementMap shifts by scale * (channel - 0.5), so a full channel must reach the sharp profile's peak.
+    scale: 2 * maxShift * softnessGain(spec),
     corners: {
       tl: toDataUrl(corner(false, false), size, size),
       tr: toDataUrl(corner(true, false), size, size),

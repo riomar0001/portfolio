@@ -10,6 +10,8 @@
  * panel and copies the result into that panel's own 2D canvas.
  */
 
+import { softnessGain } from "@/lib/liquidGlass";
+
 const MAX_DPR = 2;
 const MAX_OCCLUDERS = 8;
 const TEXTURE_BLUR_PX = 3;
@@ -23,6 +25,8 @@ export type GlassGLOptions = {
   radius: number;
   bezel: number;
   thickness: number;
+  /** Fraction of the bezel (0–1) over which the shift eases in from the outer edge; see edgeEase in liquidGlass.ts. */
+  softness: number;
   /** 1 = physically based shift. */
   refraction: number;
   /** 1 = unchanged colour. */
@@ -80,6 +84,8 @@ uniform float uBufferHeight;
 uniform float uRadius;
 uniform float uBezel;
 uniform float uThickness;
+uniform float uSoftness;
+uniform float uGain;
 uniform float uRefraction;
 uniform float uSaturation;
 uniform vec4 uTint;
@@ -121,7 +127,8 @@ void main() {
   vec2 s = sign(p);
   vec2 n = (q.x > 0.0 && q.y > 0.0) ? normalize(q) * s : (q.x > q.y ? vec2(s.x, 0.0) : vec2(0.0, s.y));
   float t = d / uBezel;
-  float shift = min(refractionShift(t) * uRefraction, min(uSize.x, uSize.y) * 0.5);
+  float ease = uSoftness > 0.0 ? smoothstep(0.0, uSoftness, t) : 1.0;
+  float shift = min(refractionShift(t) * ease * uGain * uRefraction, min(uSize.x, uSize.y) * 0.5);
   vec3 c = wallpaper(uOrigin + (pos - n * shift) * uScale);
   c = mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, uSaturation);
   c = mix(c, uTint.rgb, uTint.a);
@@ -374,8 +381,11 @@ function renderPanel(r: Renderer, panel: Panel, orbOffset: [number, number], lay
   gl.uniform1f(uniform("uDpr"), dpr);
   gl.uniform1f(uniform("uBufferHeight"), ph);
   gl.uniform1f(uniform("uRadius"), Math.min(half, Math.max(0, options.radius - host.clientLeft)));
-  gl.uniform1f(uniform("uBezel"), Math.max(1, Math.min(half, options.bezel)));
+  const bezel = Math.max(1, Math.min(half, options.bezel));
+  gl.uniform1f(uniform("uBezel"), bezel);
   gl.uniform1f(uniform("uThickness"), options.thickness);
+  gl.uniform1f(uniform("uSoftness"), options.softness);
+  gl.uniform1f(uniform("uGain"), softnessGain({ radius: options.radius, bezel, thickness: options.thickness, softness: options.softness }));
   gl.uniform1f(uniform("uRefraction"), options.refraction);
   gl.uniform1f(uniform("uSaturation"), options.saturation);
   gl.uniform4f(uniform("uTint"), ...panel.tint);

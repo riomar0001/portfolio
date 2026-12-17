@@ -74,11 +74,12 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
 
   const refraction = settings.refraction / 100;
   const saturation = settings.saturation / 100;
+  const softness = settings.softness / 100;
 
   useEffect(() => {
     const el = targetRef.current;
     if (!el || !settings.enabled || mode !== "webgl") return;
-    const handle = attachGlassGL(el, { radius, bezel, thickness, refraction, saturation, blur });
+    const handle = attachGlassGL(el, { radius, bezel, thickness, softness, refraction, saturation, blur });
     glRef.current = handle;
     return () => {
       handle?.destroy();
@@ -89,8 +90,8 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
   }, [targetRef, settings.enabled, mode]);
 
   useEffect(() => {
-    glRef.current?.update({ radius, bezel, thickness, refraction, saturation, blur });
-  }, [radius, bezel, thickness, refraction, saturation, blur]);
+    glRef.current?.update({ radius, bezel, thickness, softness, refraction, saturation, blur });
+  }, [radius, bezel, thickness, softness, refraction, saturation, blur]);
 
   useEffect(() => {
     const el = targetRef.current;
@@ -107,8 +108,8 @@ export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thicknes
   const fitRadius = Math.min(radius, half);
   const fitBezel = Math.min(bezel, half);
   const tiles = useMemo(
-    () => (fitBezel > 0 ? glassTiles({ radius: fitRadius, bezel: fitBezel, thickness }) : null),
-    [fitRadius, fitBezel, thickness],
+    () => (fitBezel > 0 ? glassTiles({ radius: fitRadius, bezel: fitBezel, thickness, softness }) : null),
+    [fitRadius, fitBezel, thickness, softness],
   );
   if (!size || !tiles) return null;
 

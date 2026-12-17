@@ -72,11 +72,12 @@
     "title": "Liquid glass",
     "intro": "Changes preview on this page as you move a slider. Save to apply them for every visitor.",
     "enabled": "Refraction",
-    "enabledHint": "Chromium browsers only. Other browsers always show plain frosted glass.",
+    "enabledHint": "Chromium browsers bend everything behind the glass. Safari and Firefox bend only the wallpaper.",
     "fields": {
       "tint": { "label": "Panel opacity", "hint": "How solid the window, dock and menu bar fill is." },
       "refraction": { "label": "Refraction strength", "hint": "How far the edges bend what is behind them." },
       "bezel": { "label": "Edge width", "hint": "How wide the curved rim that bends light is." },
+      "softness": { "label": "Edge softness", "hint": "Eases the bend in from the outer edge, so the glass meets what is outside it without a hard seam." },
       "blur": { "label": "Blur", "hint": "Frosting behind the glass. More blur reads easier but hides the refraction." },
       "saturation": { "label": "Saturation", "hint": "Colour boost of what shows through." },
       "highlight": { "label": "Rim highlight", "hint": "Brightness of the light catching the edges." }
