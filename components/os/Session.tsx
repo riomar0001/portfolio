@@ -5,6 +5,7 @@ import { Desktop } from "@/components/desktop/Desktop";
 import { Dock } from "@/components/dock/Dock";
 import { ChatProvider } from "@/context/ChatContext";
 import { CmsProvider } from "@/context/CmsContext";
+import { GlassProvider } from "@/context/GlassContext";
 import { PortfolioProvider } from "@/context/PortfolioContext";
 import { TerminalProvider } from "@/context/TerminalContext";
 import { WindowManagerProvider } from "@/context/WindowManagerContext";
@@ -30,17 +31,19 @@ export function Session({ rootRef, content }: SessionProps) {
 
   return (
     <PortfolioProvider content={content}>
-      <WindowManagerProvider isMobile={isMobile}>
-        <CmsProvider>
-          <ChatProvider>
-            <TerminalProvider>
-              <MenuBar />
-              <Desktop />
-              {!isMobile && <Dock />}
-            </TerminalProvider>
-          </ChatProvider>
-        </CmsProvider>
-      </WindowManagerProvider>
+      <GlassProvider>
+        <WindowManagerProvider isMobile={isMobile}>
+          <CmsProvider>
+            <ChatProvider>
+              <TerminalProvider>
+                <MenuBar />
+                <Desktop />
+                {!isMobile && <Dock />}
+              </TerminalProvider>
+            </ChatProvider>
+          </CmsProvider>
+        </WindowManagerProvider>
+      </GlassProvider>
     </PortfolioProvider>
   );
 }

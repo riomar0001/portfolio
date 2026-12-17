@@ -39,6 +39,16 @@ model Profile {
   @@map("profile")
 }
 
+/// Singleton row (id = 1): site-wide appearance set from System Monitor.
+model SiteSettings {
+  id        Int      @id @default(1)
+  /// Liquid-glass settings; shape and ranges live in lib/glass.ts.
+  glass     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
 model Project {
   id          String   @id @default(cuid())
   slug        String   @unique

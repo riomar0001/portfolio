@@ -4,6 +4,7 @@
     "visits": "Visits",
     "chats": "Chats",
     "logins": "Logins",
+    "appearance": "Appearance",
     "account": "Account"
   },
   "actions": {
@@ -66,6 +67,26 @@
     "too_long": "Too long",
     "rate_limited": "Rate limited",
     "error": "Error"
+  },
+  "appearance": {
+    "title": "Liquid glass",
+    "intro": "Changes preview on this page as you move a slider. Save to apply them for every visitor.",
+    "enabled": "Refraction",
+    "enabledHint": "Chromium browsers only. Other browsers always show plain frosted glass.",
+    "fields": {
+      "tint": { "label": "Panel opacity", "hint": "How solid the window, dock and menu bar fill is." },
+      "refraction": { "label": "Refraction strength", "hint": "How far the edges bend what is behind them." },
+      "bezel": { "label": "Edge width", "hint": "How wide the curved rim that bends light is." },
+      "blur": { "label": "Blur", "hint": "Frosting behind the glass. More blur reads easier but hides the refraction." },
+      "saturation": { "label": "Saturation", "hint": "Colour boost of what shows through." },
+      "highlight": { "label": "Rim highlight", "hint": "Brightness of the light catching the edges." }
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "discard": "Discard changes",
+    "defaults": "Reset to defaults",
+    "saved": "Saved. Every visitor now sees these settings.",
+    "unsaved": "Unsaved changes. Leaving this tab discards them."
   },
   "account": {
     "title": "Change password",

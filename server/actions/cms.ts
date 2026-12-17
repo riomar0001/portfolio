@@ -5,7 +5,8 @@ import { z } from "zod";
 import { collectionKeys, entities, entityKeys } from "@/lib/cms/collections";
 import { fromFormData } from "@/lib/cms/form";
 import { UnauthorizedError, requireAdmin } from "../auth";
-import { createEntry, deleteEntry, getEntryImages, saveProfile, updateEntry } from "../cms/repository";
+import { glassSettingsSchema } from "@/lib/glass";
+import { createEntry, deleteEntry, getEntryImages, saveGlassSettings, saveProfile, updateEntry } from "../cms/repository";
 import { PORTFOLIO_TAG } from "../portfolio";
 import { InvalidImageError, isStoredImage, removeImage, uploadImage } from "../storage";
 
@@ -93,6 +94,19 @@ export async function deleteEntity(entity: string, id: string): Promise<ActionRe
     const images = await getEntryImages(key, entryId);
     await deleteEntry(key, entryId);
     await Promise.all(images.map(removeImage));
+    publish();
+    return { ok: true };
+  } catch (err) {
+    return failure(err);
+  }
+}
+
+export async function saveGlass(input: unknown): Promise<ActionResult> {
+  try {
+    await requireAdmin();
+    const parsed = glassSettingsSchema.strict().safeParse(input);
+    if (!parsed.success) return { ok: false, error: "Those glass settings are out of range." };
+    await saveGlassSettings(parsed.data);
     publish();
     return { ok: true };
   } catch (err) {

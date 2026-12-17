@@ -14,7 +14,7 @@ import { ResizeHandles } from "./ResizeHandles";
 import { TitleBar } from "./TitleBar";
 
 const frameStyles: Record<WindowVariant, string> = {
-  glass: "bg-glass/42 text-ink",
+  glass: "bg-glass/(--glass-tint) text-ink",
   note: "bg-note text-ink",
   dark: "bg-[rgba(7,18,30,.93)] text-cream", // the terminal stays dark in both themes
 };

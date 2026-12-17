@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { parseStoredGlass } from "@/lib/glass";
 import type { Fact, PortfolioContent } from "@/types/portfolio";
 import { db } from "./db";
 
@@ -14,7 +15,7 @@ const listQuery = {
 
 async function loadPortfolio(): Promise<PortfolioContent> {
   const prisma = db();
-  const [profile, projects, skills, experience, awards, certifications, socials] = await Promise.all([
+  const [profile, projects, skills, experience, awards, certifications, socials, settings] = await Promise.all([
     prisma.profile.findUnique({ where: { id: 1 }, omit: { id: true, updatedAt: true } }),
     prisma.project.findMany(listQuery),
     prisma.skillCategory.findMany(listQuery),
@@ -22,6 +23,7 @@ async function loadPortfolio(): Promise<PortfolioContent> {
     prisma.award.findMany(listQuery),
     prisma.certification.findMany(listQuery),
     prisma.socialLink.findMany(listQuery),
+    prisma.siteSettings.findUnique({ where: { id: 1 }, select: { glass: true } }),
   ]);
   if (!profile) throw new Error("Profile row is missing — run `npm run db:seed`.");
 
@@ -42,6 +44,7 @@ async function loadPortfolio(): Promise<PortfolioContent> {
     awards,
     certifications,
     socials,
+    glass: parseStoredGlass(settings?.glass),
   };
 }
 
@@ -49,7 +52,7 @@ async function loadPortfolio(): Promise<PortfolioContent> {
  * Portfolio content, cached across requests and invalidated by CMS writes.
  * Bump the key version when the payload shape changes so older cache entries are never reused.
  */
-export const getPortfolio = unstable_cache(loadPortfolio, ["portfolio-content", "v2"], {
+export const getPortfolio = unstable_cache(loadPortfolio, ["portfolio-content", "v3"], {
   tags: [PORTFOLIO_TAG],
   revalidate: 3600,
 });

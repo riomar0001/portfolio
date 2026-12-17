@@ -4,6 +4,8 @@
  * server maps Prisma rows onto them in `server/portfolio.ts`.
  */
 
+import type { GlassSettings } from "@/lib/glass";
+
 export interface Fact {
   label: string;
   value: string;
@@ -91,6 +93,7 @@ export interface SocialLink {
 }
 
 export interface PortfolioContent {
+  glass: GlassSettings;
   profile: Profile;
   projects: Project[];
   skills: SkillCategory[];

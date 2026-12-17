@@ -25,7 +25,7 @@ export function DesktopHome() {
         <div
           ref={clockRef}
           data-widget=""
-          className="relative rounded-[14px] border border-edge/70 bg-glass/42 px-[18px] py-3.5 text-right shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
+          className="relative rounded-[14px] border border-edge/70 bg-glass/(--glass-tint) px-[18px] py-3.5 text-right shadow-tile backdrop-blur-[18px] backdrop-saturate-160"
         >
           <div className="text-[44px] leading-none font-extrabold tracking-[-.04em] tabular-nums">{clock.big}</div>
           <div className="mono mt-1.5 text-[11px] text-ink-muted">

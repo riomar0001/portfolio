@@ -10,6 +10,7 @@ import type {
   socialLinkSchema,
 } from "@/lib/cms/schemas";
 import type { CollectionKey } from "@/lib/cms/collections";
+import type { GlassSettings } from "@/lib/glass";
 import { db } from "../db";
 
 type Data = Record<string, unknown>;
@@ -91,6 +92,10 @@ export async function deleteEntry(key: CollectionKey, id: string) {
     case "socials":
       return prisma.socialLink.delete({ where: { id } });
   }
+}
+
+export async function saveGlassSettings(glass: GlassSettings) {
+  return db().siteSettings.upsert({ where: { id: 1 }, create: { id: 1, glass }, update: { glass } });
 }
 
 export async function saveProfile(data: Data) {

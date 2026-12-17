@@ -1,5 +1,7 @@
 /** Schemas for the static UI copy / config in `/content`. Portfolio data lives in the database — see `types/portfolio.ts`. */
 
+import type { GlassRangeKey } from "@/lib/glass";
+
 export type AppId =
   | "about"
   | "projects"
@@ -179,7 +181,7 @@ export interface CmsCopy {
 }
 
 export interface MonitorCopy {
-  tabs: Record<"overview" | "visits" | "chats" | "logins" | "account", string>;
+  tabs: Record<"overview" | "visits" | "chats" | "logins" | "appearance" | "account", string>;
   actions: { refresh: string; loading: string };
   overview: Record<
     | "visits24h" | "visits7d" | "visits30d" | "unique30d" | "appOpens30d" | "chatSessions30d" | "chats30d" | "blocked30d" | "failedLogins7d"
@@ -197,5 +199,18 @@ export interface MonitorCopy {
   empty: string;
   events: Record<string, string>;
   outcomes: Record<string, string>;
+  appearance: {
+    title: string;
+    intro: string;
+    enabled: string;
+    enabledHint: string;
+    fields: Record<GlassRangeKey, { label: string; hint: string }>;
+    save: string;
+    saving: string;
+    discard: string;
+    defaults: string;
+    saved: string;
+    unsaved: string;
+  };
   account: Record<"title" | "signedInAs" | "current" | "next" | "confirm" | "hint" | "submit" | "saving" | "mismatch" | "success", string>;
 }

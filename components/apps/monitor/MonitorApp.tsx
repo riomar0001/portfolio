@@ -7,6 +7,7 @@ import { monitor } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { fetchOverview } from "@/server/actions/monitor";
 import { AccountPanel } from "./AccountPanel";
+import { AppearancePanel } from "./AppearancePanel";
 import { ChatsPanel, LoginsPanel, VisitsPanel } from "./LogPanels";
 import { OverviewPanel } from "./OverviewPanel";
 
@@ -39,7 +40,7 @@ export function MonitorApp() {
             {monitor.tabs[t]}
           </button>
         ))}
-        {tab !== "account" && (
+        {tab !== "account" && tab !== "appearance" && (
           <button
             type="button"
             onClick={() => setRefreshKey((k) => k + 1)}
@@ -54,6 +55,7 @@ export function MonitorApp() {
         {tab === "visits" && <VisitsPanel refreshKey={refreshKey} />}
         {tab === "chats" && <ChatsPanel refreshKey={refreshKey} />}
         {tab === "logins" && <LoginsPanel refreshKey={refreshKey} />}
+        {tab === "appearance" && <AppearancePanel />}
         {tab === "account" && <AccountPanel />}
       </div>
     </div>

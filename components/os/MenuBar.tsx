@@ -26,7 +26,7 @@ export function MenuBar() {
     <header
       ref={barRef}
       data-menubar=""
-      className="mono absolute inset-x-0 top-0 z-150 flex h-[34px] items-center justify-between gap-4 border-b border-edge/70 bg-glass/50 px-3.5 text-[12px] backdrop-blur-[18px] backdrop-saturate-160"
+      className="mono absolute inset-x-0 top-0 z-150 flex h-[34px] items-center justify-between gap-4 border-b border-edge/70 bg-glass/(--glass-tint) px-3.5 text-[12px] backdrop-blur-[18px] backdrop-saturate-160"
     >
       <nav className="flex min-w-0 items-center gap-[18px]">
         <span className="flex items-center gap-2 font-semibold">

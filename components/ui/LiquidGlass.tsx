@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState, type RefObject } from "react";
+import { useGlass } from "@/context/GlassContext";
 import { glassTiles } from "@/lib/liquidGlass";
 
 type Props = {
   targetRef: RefObject<HTMLElement | null>;
   /** Must match the target's CSS border-radius, in px. */
   radius: number;
+  /** Design values for this surface, in px; the admin's glass settings scale bezel, blur and refraction. */
   bezel?: number;
   thickness?: number;
   blur?: number;
-  saturate?: number;
-  /** Rim-highlight opacity, 0–1. */
-  specular?: number;
 };
 
 type Size = { w: number; h: number };
@@ -30,14 +29,17 @@ function canRefract(): boolean {
  * Swaps the target's backdrop blur for a refracting glass filter in Chromium.
  * Elsewhere it renders nothing and the target keeps its own backdrop-blur classes.
  */
-export function LiquidGlass({ targetRef, radius, bezel = 22, thickness = 26, blur = 6, saturate = 1.6, specular = 0.55 }: Props) {
+export function LiquidGlass({ targetRef, radius, bezel: baseBezel = 22, thickness = 26, blur: baseBlur = 6 }: Props) {
   const id = `liquid-glass-${useId().replace(/[^\w-]/g, "")}`;
+  const { settings } = useGlass();
   const [size, setSize] = useState<Size | null>(null);
   const active = size !== null;
+  const bezel = Math.max(1, Math.round((baseBezel * settings.bezel) / 100));
+  const blur = (baseBlur * settings.blur) / 100;
 
   useEffect(() => {
     const el = targetRef.current;
-    if (!el || !canRefract()) return;
+    if (!el || !settings.enabled || !canRefract()) return;
     const observer = new ResizeObserver(([entry]) => {
       const box = entry?.borderBoxSize[0];
       if (!box) return;
@@ -50,7 +52,7 @@ export function LiquidGlass({ targetRef, radius, bezel = 22, thickness = 26, blu
       observer.disconnect();
       setSize(null);
     };
-  }, [targetRef]);
+  }, [targetRef, settings.enabled]);
 
   useEffect(() => {
     const el = targetRef.current;
@@ -98,9 +100,9 @@ export function LiquidGlass({ targetRef, radius, bezel = 22, thickness = 26, blu
             <feMergeNode key={s.key} in={s.key} />
           ))}
         </feMerge>
-        <feDisplacementMap in="SourceGraphic" in2="map" scale={tiles.scale} xChannelSelector="R" yChannelSelector="G" result="refracted" />
-        <feColorMatrix in="refracted" type="saturate" values={String(saturate)} result="tinted" />
-        <feColorMatrix in="map" type="matrix" values={`0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 ${specular} 0 0`} result="rim" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale={(tiles.scale * settings.refraction) / 100} xChannelSelector="R" yChannelSelector="G" result="refracted" />
+        <feColorMatrix in="refracted" type="saturate" values={String(settings.saturation / 100)} result="tinted" />
+        <feColorMatrix in="map" type="matrix" values={`0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 ${settings.highlight / 100} 0 0`} result="rim" />
         <feComposite in="rim" in2="tinted" operator="over" />
       </filter>
     </svg>
